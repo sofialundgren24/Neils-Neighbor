@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_mailbox_post
   fallbackName: "Postl\xE5da p\xE5 stolpe"
+  fallbackNameEn: Mailbox on a post
   displayName:
     m_TableReference:
       m_TableCollectionName: 

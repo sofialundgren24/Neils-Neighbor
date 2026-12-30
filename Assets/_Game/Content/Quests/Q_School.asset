@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: school
   fallbackName: Kvarterets skola
+  fallbackNameEn: The neighborhood school
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: sven_hello
   intro: "Barnen beh\xF6ver en skola i kvarteret. Det \xE4r dags att bygga en."
   outro: "Skolklockan ringer p\xE5 Lindgatan igen."
+  introEn: The kids need a school in the neighborhood. It's time to build one.
+  outroEn: The school bell rings on Linden Lane again.
   objectives:
   - type: 1
     targetId: community_school

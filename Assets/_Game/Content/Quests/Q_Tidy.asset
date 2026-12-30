@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: tidy
   fallbackName: "St\xE4ddag p\xE5 tomterna"
+  fallbackNameEn: Yard cleanup day
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: water
   intro: "Forts\xE4tt st\xE4da tomterna, b\xE5de ogr\xE4s och torrt gr\xE4s. Snart k\xE4nns det som hemma!"
   outro: "Nu kan vi b\xF6rja bygga p\xE5 riktigt. Bra jobbat, {namn}!"
+  introEn: Keep tidying the yards, both weeds and dry grass. Soon it'll feel like home!
+  outroEn: Now we can start building for real. Well done, {namn}!
   objectives:
   - type: 7
     targetId: '*'

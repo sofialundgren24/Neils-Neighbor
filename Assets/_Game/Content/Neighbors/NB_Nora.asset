@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.NeighborDefinition
   id: nora
   fallbackName: Nora
+  fallbackNameEn: Nora
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -27,6 +28,7 @@ MonoBehaviour:
   house: {fileID: 11400000, guid: 0542e5978b1c1fa42a32c775de818c3e, type: 2}
   color: {r: 0.62352943, g: 0.827451, b: 0.9607843, a: 1}
   bio: "Bor i Lilla villan sedan femtio \xE5r. Minns hur vacker gatan var och vet allt om blommor."
+  bioEn: Has lived in the Little Cottage for fifty years. Remembers how lovely the street was and knows everything about flowers.
   references:
     version: 2
     RefIds: []

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: board
   fallbackName: Grannskapstavlan
+  fallbackNameEn: The Neighborhood Board
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: villa
   intro: "Grannarna har h\xF6rt talas om dig. \xD6ppna Grannskapstavlan och hj\xE4lp n\xE5gon med en best\xE4llning!"
   outro: Ryktet sprider sig. Alla pratar om den nya grannen!
+  introEn: The neighbors have heard about you. Open the Neighborhood Board and help someone with an order!
+  outroEn: Word is spreading. Everyone's talking about the new neighbor!
   objectives:
   - type: 4
     targetId: 

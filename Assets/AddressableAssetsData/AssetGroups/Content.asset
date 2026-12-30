@@ -471,6 +471,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - content
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97dfe8b22f820c84390b4683db301f20
+    m_Address: config/translations
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - content
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99211ad27e10af0499c1584f74676876
     m_Address: def/decor_lamp_classic
     m_ReadOnly: 0

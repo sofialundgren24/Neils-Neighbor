@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.NeighborDefinition
   id: familjen_berg
   fallbackName: Familjen Berg
+  fallbackNameEn: The Berg Family
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -27,6 +28,7 @@ MonoBehaviour:
   house: {fileID: 11400000, guid: baa4f04d9f2a8dc4a94f7615e779c972, type: 2}
   color: {r: 0.9607843, g: 0.7176471, b: 0.64705884, a: 1}
   bio: "En glad och st\xF6kig barnfamilj i Klassiska f\xF6rortshuset. Barnen vill ha n\xE5got att leka med."
+  bioEn: A happy, noisy family in the Classic Suburban House. The kids want something to play with.
   references:
     version: 2
     RefIds: []

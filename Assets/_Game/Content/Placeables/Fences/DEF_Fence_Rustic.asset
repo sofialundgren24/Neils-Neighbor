@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: fence_rustic
   fallbackName: "Lantligt tr\xE4staket"
+  fallbackNameEn: Rustic wooden fence
   displayName:
     m_TableReference:
       m_TableCollectionName: 

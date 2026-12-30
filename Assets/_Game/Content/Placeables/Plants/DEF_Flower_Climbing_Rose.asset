@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: flower_climbing_rose
   fallbackName: "Kl\xE4tterros"
+  fallbackNameEn: Climbing rose
   displayName:
     m_TableReference:
       m_TableCollectionName: 

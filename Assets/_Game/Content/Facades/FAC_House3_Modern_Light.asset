@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.FacadeDefinition
   id: house3_modern_light
   fallbackName: "Modernt tr\xE4 (ljust)"
+  fallbackNameEn: Modern wood (light)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

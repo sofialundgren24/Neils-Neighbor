@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RecipeDefinition
   id: make_currant_cordial
   fallbackName: "Vinb\xE4rssaft"
+  fallbackNameEn: Currant cordial
   displayName:
     m_TableReference:
       m_TableCollectionName: 

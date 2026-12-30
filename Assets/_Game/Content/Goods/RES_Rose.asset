@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: rose
   fallbackName: Ros
+  fallbackNameEn: Rose
   displayName:
     m_TableReference:
       m_TableCollectionName: 

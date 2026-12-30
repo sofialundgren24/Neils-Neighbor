@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1214584793872635303}
   - component: {fileID: 4608479519763526482}
   - component: {fileID: 1309080821209597533}
+  - component: {fileID: 6953211802261144400}
   m_Layer: 0
   m_Name: PF_Flower_Tulip_Yellow
   m_TagString: Untagged
@@ -71,6 +72,23 @@ MonoBehaviour:
   decay: 0
   paint: {r: 1, g: 1, b: 1, a: 0}
   transformSeconds: 1.2
+--- !u!114 &6953211802261144400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598687559798301916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69cb3e44da612f446a76d259929ad9f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NG.World.ProceduralMotion
+  swayWhole: 1
+  swayDegrees: 1.5
+  swingDegrees: 22
+  spinDegreesPerSec: 90
+  bobHeight: 0.08
 --- !u!1001 &8095634986644672308
 PrefabInstance:
   m_ObjectHideFlags: 0

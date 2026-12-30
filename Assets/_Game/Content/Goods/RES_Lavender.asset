@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: lavender
   fallbackName: Lavendel
+  fallbackNameEn: Lavender
   displayName:
     m_TableReference:
       m_TableCollectionName: 

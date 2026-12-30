@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.NeighborDefinition
   id: omar
   fallbackName: Omar
+  fallbackNameEn: Omar
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -27,6 +28,7 @@ MonoBehaviour:
   house: {fileID: 11400000, guid: 08293802eaf79d94c81c0ba444efdfd2, type: 2}
   color: {r: 0.7882353, g: 0.72156864, b: 0.9411765, a: 1}
   bio: "Driftig granne i Tv\xE5v\xE5ningshuset som dr\xF6mmer om att gatan ska f\xE5 en egen aff\xE4r igen."
+  bioEn: Go-getter neighbor in the Two-Story House who dreams of the street having its own shop again.
   references:
     version: 2
     RefIds: []

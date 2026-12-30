@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_hanging_pot
   fallbackName: "H\xE4ngande blomkruka"
+  fallbackNameEn: Hanging flower pot
   displayName:
     m_TableReference:
       m_TableCollectionName: 

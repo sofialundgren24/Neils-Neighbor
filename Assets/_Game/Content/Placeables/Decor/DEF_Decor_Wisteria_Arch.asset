@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_wisteria_arch
   fallbackName: "Wisteria-b\xE5ge (bl\xE5regn)"
+  fallbackNameEn: Wisteria arch
   displayName:
     m_TableReference:
       m_TableCollectionName: 

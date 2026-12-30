@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: hedge_topiary
   fallbackName: "Formklippt h\xE4ck (labyrint)"
+  fallbackNameEn: Topiary hedge (maze)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

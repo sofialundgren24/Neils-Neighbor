@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: bouquet
   fallbackName: "Gatans f\xF6rsta bukett"
+  fallbackNameEn: The street's first bouquet
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: tulips
   intro: "Tryck p\xE5 Blomsteraff\xE4ren och g\xF6r en tulpanbukett!"
   outro: "Den ska st\xE5 p\xE5 mitt k\xF6ksbord."
+  introEn: Tap the Flower Shop and make a tulip bouquet!
+  outroEn: It's going on my kitchen table.
   objectives:
   - type: 3
     targetId: bouquet_tulip

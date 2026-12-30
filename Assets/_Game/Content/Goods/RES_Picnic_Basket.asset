@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: picnic_basket
   fallbackName: Picknickkorg
+  fallbackNameEn: Picnic basket
   displayName:
     m_TableReference:
       m_TableCollectionName: 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RecipeDefinition
   id: make_wreath_lilac
   fallbackName: Syrenkrans
+  fallbackNameEn: Lilac wreath
   displayName:
     m_TableReference:
       m_TableCollectionName: 

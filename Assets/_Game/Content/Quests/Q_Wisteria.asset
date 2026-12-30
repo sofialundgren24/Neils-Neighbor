@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: wisteria
   fallbackName: "Bl\xE5regnets b\xE5ge"
+  fallbackNameEn: The wisteria arch
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: sven_hello
   intro: "En wisteria-b\xE5ge vid grinden och en springbrunn... precis som jag alltid dr\xF6mt om."
   outro: "Nu \xE4r det Wisteria Lane p\xE5 riktigt."
+  introEn: A wisteria arch by the gate and a fountain... just like I've always dreamed.
+  outroEn: Now it really is Wisteria Lane.
   objectives:
   - type: 1
     targetId: decor_wisteria_arch

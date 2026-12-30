@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RecipeDefinition
   id: make_arrangement_summer
   fallbackName: Sommararrangemang
+  fallbackNameEn: Summer arrangement
   displayName:
     m_TableReference:
       m_TableCollectionName: 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: garden1
   fallbackName: "Fika i tr\xE4dg\xE5rden"
+  fallbackNameEn: Coffee in the garden
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: villa
   intro: "En tr\xE4dg\xE5rd beh\xF6ver en plats att sitta. St\xE4ll ut ett caf\xE9bord och en b\xE4nk."
   outro: "Kom \xF6ver p\xE5 kaffe n\xE4r du vill!"
+  introEn: "A garden needs a place to sit. Put out a caf\xE9 table and a bench."
+  outroEn: Come over for coffee anytime!
   objectives:
   - type: 1
     targetId: decor_cafe_table

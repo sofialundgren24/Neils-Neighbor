@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.NeighborDefinition
   id: lina
   fallbackName: Lina
+  fallbackNameEn: Lina
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -27,6 +28,7 @@ MonoBehaviour:
   house: {fileID: 11400000, guid: df46013113122e14ba720ba9b497a1a9, type: 2}
   color: {r: 0.7254902, g: 0.9411765, b: 0.6901961, a: 1}
   bio: "Konstn\xE4r i H\xF6rnhuset. Vill ha vatten, ljus och stilfulla New England-detaljer."
+  bioEn: Artist in the Corner House. Loves water, light and stylish New England details.
   references:
     version: 2
     RefIds: []

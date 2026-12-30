@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: omar_hello
   fallbackName: "Kvartersaff\xE4ren"
+  fallbackNameEn: The General Store
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: berg_hello
   intro: "Hej {namn}! Omar h\xE4r. Gatan beh\xF6ver en aff\xE4r. Hj\xE4lper du mig att bygga Kvartersaff\xE4ren?"
   outro: "En riktig kvartersbutik! Precis som n\xE4r jag var liten."
+  introEn: Hi {namn}! Omar here. This street needs a shop. Will you help me build the General Store?
+  outroEn: A real neighborhood store! Just like when I was little.
   objectives:
   - type: 1
     targetId: shop_general

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_solar_light
   fallbackName: Solcellslykta
+  fallbackNameEn: Solar garden light
   displayName:
     m_TableReference:
       m_TableCollectionName: 

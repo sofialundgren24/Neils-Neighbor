@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: rose_circle
   fallbackName: Rosencirkeln
+  fallbackNameEn: The rose circle
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: villa
   intro: "Rosor och lavendel tillsammans... Prova Rosencirkel-buketten i Blomsteraff\xE4ren!"
   outro: "Den vackraste buketten p\xE5 hela gatan."
+  introEn: Roses and lavender together... Try the Rose circle bouquet at the Flower Shop!
+  outroEn: The most beautiful bouquet on the whole street.
   objectives:
   - type: 3
     targetId: bouquet_rose_circle

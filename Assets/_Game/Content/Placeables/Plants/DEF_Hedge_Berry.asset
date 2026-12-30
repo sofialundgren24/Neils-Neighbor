@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: hedge_berry
   fallbackName: "H\xE4ck med r\xF6da b\xE4r"
+  fallbackNameEn: Red-berry hedge
   displayName:
     m_TableReference:
       m_TableCollectionName: 

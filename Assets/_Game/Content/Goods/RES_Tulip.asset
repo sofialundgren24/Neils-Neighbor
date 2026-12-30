@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: tulip
   fallbackName: Tulpan
+  fallbackNameEn: Tulip
   displayName:
     m_TableReference:
       m_TableCollectionName: 

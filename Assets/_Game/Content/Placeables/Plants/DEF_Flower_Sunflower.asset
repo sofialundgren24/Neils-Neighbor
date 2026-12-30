@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: flower_sunflower
   fallbackName: Solros
+  fallbackNameEn: Sunflower
   displayName:
     m_TableReference:
       m_TableCollectionName: 

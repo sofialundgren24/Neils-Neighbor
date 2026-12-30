@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_swing_tree
   fallbackName: "Tr\xE4dg\xE5rdsgunga i tr\xE4"
+  fallbackNameEn: Wooden garden swing
   displayName:
     m_TableReference:
       m_TableCollectionName: 

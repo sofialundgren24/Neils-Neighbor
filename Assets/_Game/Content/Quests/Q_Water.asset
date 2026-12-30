@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: water
   fallbackName: "T\xF6rstigt gr\xE4s"
+  fallbackNameEn: Thirsty grass
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: arrive
   intro: "Gr\xE4set \xE4r torrt som fn\xF6ske. Dra vattenkannan \xF6ver de bruna pl\xE4ttarna s\xE5 blir de gr\xF6na igen."
   outro: Ahh, det doftar sommar!
+  introEn: The grass is bone dry. Drag the watering can over the brown patches and they'll turn green again.
+  outroEn: Ahh, smells like summer!
   objectives:
   - type: 7
     targetId: clutter_dry_grass

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: path_gravel
   fallbackName: "Grusg\xE5ng"
+  fallbackNameEn: Gravel path
   displayName:
     m_TableReference:
       m_TableCollectionName: 

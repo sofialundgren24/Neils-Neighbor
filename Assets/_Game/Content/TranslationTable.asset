@@ -1,0 +1,513 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1c4f3329cdfcf042887c3de7e4d43d0, type: 3}
+  m_Name: TranslationTable
+  m_EditorClassIdentifier: Assembly-CSharp::NG.Data.TranslationTable
+  id: translations
+  fallbackName: 
+  fallbackNameEn: 
+  displayName:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  icon: {fileID: 0}
+  entries:
+  - sv: Kvarter
+    en: Neighborhood
+  - sv: Blommor
+    en: Flowers
+  - sv: "Tr\xE4d & buskar"
+    en: Trees & shrubs
+  - sv: Dekor
+    en: Decor
+  - sv: Staket
+    en: Fences
+  - sv: Mark & sten
+    en: Paths & stones
+  - sv: Bygg
+    en: Build
+  - sv: "M\xE5la"
+    en: Paint
+  - sv: Tavlan
+    en: Board
+  - sv: Foto
+    en: Photo
+  - sv: Klar
+    en: Done
+  - sv: "F\xE4rgl\xE4ge: tryck p\xE5 ett f\xE4rdigrenoverat hus f\xF6r att byta fasad."
+    en: 'Paint mode: tap a fully renovated house to change its facade.'
+  - sv: "H\xE4r!"
+    en: Here!
+  - sv: "\u2022 {0} v\xE4xter \xE4r redo att sk\xF6rdas"
+    en: "\u2022 {0} plants are ready to harvest"
+  - sv: "\u2022 {0} varor \xE4r klara i aff\xE4rerna"
+    en: "\u2022 {0} goods are ready in the shops"
+  - sv: "\u2022 {0} kvartersbyggnader har int\xE4kter att h\xE4mta"
+    en: "\u2022 {0} community buildings have income to collect"
+  - sv: "\u2022 {0} grannar v\xE4ntar p\xE5 Grannskapstavlan"
+    en: "\u2022 {0} neighbors are waiting on the Neighborhood Board"
+  - sv: "\u2022 Dagens g\xE5va v\xE4ntar"
+    en: "\u2022 Today's gift is waiting"
+  - sv: 'Du var borta i {0}. Under tiden:
+
+'
+    en: 'You were away for {0}. Meanwhile:
+
+'
+  - sv: '{0} / {1} XP'
+    en: '{0} / {1} XP'
+  - sv: Charm {0}
+    en: Charm {0}
+  - sv: "Dagens g\xE5va"
+    en: Daily gift
+  - sv: Lager
+    en: Storage
+  - sv: Grannskapstavlan
+    en: Neighborhood Board
+  - sv: Grannskapstavlan ({0})
+    en: Neighborhood Board ({0})
+  - sv: Meny
+    en: Menu
+  - sv: '{0} mynt'
+    en: '{0} coins'
+  - sv: ', {0} diamanter'
+    en: ', {0} gems'
+  - sv: ', {0} XP'
+    en: ', {0} XP'
+  - sv: "H\xE4mta bel\xF6ning\n{0}"
+    en: 'Claim reward
+
+      {0}'
+  - sv: Bygger ... {0} kvar
+    en: Building ... {0} left
+  - sv: "Gr\xE5tt och slitet. Renovera huset intill s\xE5 f\xE5r det tillbaka f\xE4rgen."
+    en: Grey and worn. Renovate the house next to it to bring its color back.
+  - sv: "Sk\xF6nhet +{0}"
+    en: Charm +{0}
+  - sv: Flytta
+    en: Move
+  - sv: "S\xE4lj (+{0})"
+    en: Sell (+{0})
+  - sv: "H\xE4r bor {0}"
+    en: '{0} lives here'
+  - sv: "F\xE4rdigrenoverat!"
+    en: Fully renovated!
+  - sv: Fasad
+    en: Facade
+  - sv: Original
+    en: Original
+  - sv: "\xB7 {0} mynt"
+    en: "\xB7 {0} coins"
+  - sv: "{0} \u2013 niv\xE5 {1}"
+    en: "{0} \u2013 level {1}"
+  - sv: 'Renovering: fas {0} av {1}'
+    en: 'Renovation: phase {0} of {1}'
+  - sv: '{0} kvar'
+    en: '{0} left'
+  - sv: "N\xE4sta: {0}"
+    en: 'Next: {0}'
+  - sv: Gratis
+    en: Free
+  - sv: "{0}{1} \xB7 {2} \xB7 +{3} XP"
+    en: "{0}{1} \xB7 {2} \xB7 +{3} XP"
+  - sv: Renovera
+    en: Renovate
+  - sv: "Vissen. Renovera huset intill s\xE5 kommer den tillbaka."
+    en: Withered. Renovate the house next to it and it will come back.
+  - sv: Ger {0} {1}
+    en: Gives {0} {1}
+  - sv: "Sk\xF6rda"
+    en: Harvest
+  - sv: "V\xE4xer ... {0} kvar"
+    en: Growing ... {0} left
+  - sv: "Redo att sk\xF6rdas!"
+    en: Ready to harvest!
+  - sv: I full blom.
+    en: In full bloom.
+  - sv: "H\xE4mta {0} f\xE4rdiga"
+    en: Collect {0} finished
+  - sv: "K\xF6 0/{0}: inget p\xE5g\xE5r"
+    en: 'Queue 0/{0}: nothing in progress'
+  - sv: "K\xF6 {0}/{1}: {2} ({3})"
+    en: 'Queue {0}/{1}: {2} ({3})'
+  - sv: ', sedan'
+    en: ', then'
+  - sv: Recept
+    en: Recipes
+  - sv: "{0}\n{1} \xB7 {2}"
+    en: "{0}\n{1} \xB7 {2}"
+  - sv: Ger {0} mynt och {1} XP var {2}
+    en: Gives {0} coins and {1} XP every {2}
+  - sv: "H\xE4mta"
+    en: Collect
+  - sv: "Redo att h\xE4mta!"
+    en: Ready to collect!
+  - sv: "N\xE4sta om {0}"
+    en: Next in {0}
+  - sv: "Nytt omr\xE5de"
+    en: New area
+  - sv: "Kr\xE4ver niv\xE5 {0} \xB7 {1:N0} mynt"
+    en: "Requires level {0} \xB7 {1:N0} coins"
+  - sv: "L\xE5s upp"
+    en: Unlock
+  - sv: Flytta {0}
+    en: Move {0}
+  - sv: "Bekr\xE4fta"
+    en: Confirm
+  - sv: Rotera
+    en: Rotate
+  - sv: "Dra objektet eller tryck d\xE4r det ska st\xE5."
+    en: Drag the object or tap where it should go.
+  - sv: "<b>{0}</b>\nNiv\xE5 {1}"
+    en: '<b>{0}</b>
+
+      Level {1}'
+  - sv: "F\xF6rr\xE5det"
+    en: Storage
+  - sv: "S\xE4lj"
+    en: Sell
+  - sv: '{0} / {1} platser'
+    en: '{0} / {1} slots'
+  - sv: "Bygg ut (+{0}) \xB7 {1} mynt"
+    en: "Expand (+{0}) \xB7 {1} coins"
+  - sv: "Tomt. Odla och sk\xF6rda f\xF6r att fylla f\xF6rr\xE5det."
+    en: Empty. Grow and harvest to fill your storage.
+  - sv: '{0} st'
+    en: '{0} pcs'
+  - sv: '{0} mynt/st'
+    en: '{0} coins each'
+  - sv: "S\xE4lj 1"
+    en: Sell 1
+  - sv: "S\xE4lj alla ({0})"
+    en: Sell all ({0})
+  - sv: "Nya best\xE4llningar kommer om {0}."
+    en: New orders arrive in {0}.
+  - sv: '{0} vill ha:'
+    en: '{0} would like:'
+  - sv: (klart)
+    en: (done)
+  - sv: "Bel\xF6ning: {0} mynt, {1} XP"
+    en: 'Reward: {0} coins, {1} XP'
+  - sv: Leverera
+    en: Deliver
+  - sv: "Sl\xE4ng"
+    en: Discard
+  - sv: "Inst\xE4llningar"
+    en: Settings
+  - sv: Grafik
+    en: Graphics
+  - sv: Automatisk
+    en: Automatic
+  - sv: "L\xE5g"
+    en: Low
+  - sv: Mellan
+    en: Medium
+  - sv: "H\xF6g"
+    en: High
+  - sv: "L\xE5g sparar batteri och g\xF6r spelet smidigare p\xE5 \xE4ldre telefoner."
+    en: Low saves battery and makes the game smoother on older phones.
+  - sv: "Spr\xE5k"
+    en: Language
+  - sv: Konto och data
+    en: Account and data
+  - sv: "Anv\xE4ndarvillkor"
+    en: Terms of Service
+  - sv: Integritetspolicy
+    en: Privacy Policy
+  - sv: "Tryck igen f\xF6r att radera ALLT"
+    en: Tap again to delete EVERYTHING
+  - sv: "Radera min data och b\xF6rja om"
+    en: Delete my data and start over
+  - sv: "Raderar sparfilen p\xE5 den h\xE4r enheten. (N\xE4r inloggning finns raderas \xE4ven molnkontot.)"
+    en: Deletes the save on this device. (Once sign-in exists, the cloud account is deleted too.)
+  - sv: Utvecklarverktyg (Debug)
+    en: Developer tools (Debug)
+  - sv: "Neil's Neighbor {0} \xB7 {1}"
+    en: "Neil's Neighbor {0} \xB7 {1}"
+  - sv: Debug
+    en: Debug
+  - sv: +1 000 mynt
+    en: +1,000 coins
+  - sv: +100 diamanter
+    en: +100 gems
+  - sv: +250 XP
+    en: +250 XP
+  - sv: +10 av varje vara
+    en: +10 of every item
+  - sv: Spola fram 10 min
+    en: Skip ahead 10 min
+  - sv: Spola fram 1 h
+    en: Skip ahead 1 h
+  - sv: Klara alla uppdrag
+    en: Complete all quests
+  - sv: "Grafikniv\xE5: {0} \xB7 {1:0} FPS"
+    en: "Graphics: {0} \xB7 {1:0} FPS"
+  - sv: "Ny sparfil (b\xF6rja om)"
+    en: New save (start over)
+  - sv: "V\xE4lkommen till Neil's Neighbor!"
+    en: Welcome to Neil's Neighbor!
+  - sv: "Innan vi startar renoveringen av grannskapet beh\xF6ver du godk\xE4nna v\xE5ra anv\xE4ndarvillkor och v\xE5r integritetspolicy."
+    en: Before we start renovating the neighborhood, please accept our Terms of Service and Privacy Policy.
+  - sv: "L\xE4s villkoren"
+    en: Read the terms
+  - sv: "Jag \xE4r \xF6ver 13 \xE5r och godk\xE4nner anv\xE4ndarvillkoren."
+    en: I am over 13 and accept the Terms of Service.
+  - sv: "B\xF6rja spela!"
+    en: Start playing!
+  - sv: "Vem flyttar in p\xE5 Lindgatan?"
+    en: Who is moving to Linden Lane?
+  - sv: "V\xE4lj din karakt\xE4r. Du kan inte byta senare."
+    en: Choose your character. You can't change later.
+  - sv: "H\xE4ndig och nyfiken. Har dr\xF6mt om ett eget hus med veranda."
+    en: Handy and curious. Has always dreamed of a house with a porch.
+  - sv: "Kreativ och full av id\xE9er. Ser sk\xF6nheten i varje gr\xE5tt hus."
+    en: Creative and full of ideas. Sees the beauty in every grey house.
+  - sv: Spela som {0}
+    en: Play as {0}
+  - sv: "Niv\xE5 {0}!"
+    en: Level {0}!
+  - sv: "Bel\xF6ning: {0} mynt, {1} diamanter"
+    en: 'Reward: {0} coins, {1} gems'
+  - sv: 'Nytt:'
+    en: 'New:'
+  - sv: Toppen!
+    en: Great!
+  - sv: Granne
+    en: Neighbor
+  - sv: Okej!
+    en: Okay!
+  - sv: "V\xE4lkommen tillbaka, {0}!"
+    en: Welcome back, {0}!
+  - sv: Till gatan!
+    en: To the street!
+  - sv: '
+
+      +{0} dia'
+    en: '
+
+      +{0} gems'
+  - sv: 'Dag {0}
+
+      {1} mynt{2}'
+    en: 'Day {0}
+
+      {1} coins{2}'
+  - sv: "Kom tillbaka varje dag f\xF6r st\xF6rre g\xE5vor. Missar du en dag b\xF6rjar det om."
+    en: Come back every day for bigger gifts. Miss a day and it starts over.
+  - sv: Senare
+    en: Later
+  - sv: Bygger {0}
+    en: Building {0}
+  - sv: Renoverar {0}
+    en: Renovating {0}
+  - sv: "H\xE4mta ({0})"
+    en: Collect ({0})
+  - sv: Renovera!
+    en: Renovate!
+  - sv: "Foto st\xF6ds inte i webbversionen \xE4n."
+    en: Photos aren't supported in the web version yet.
+  - sv: Bild sparad!
+    en: Photo saved!
+  - sv: "G\xF6r klart (gratis)"
+    en: Finish now (free)
+  - sv: "Snabba p\xE5 ({0} diamanter)"
+    en: Speed up ({0} gems)
+  - sv: Byggnader
+    en: Buildings
+  - sv: "V\xE4xter"
+    en: Plants
+  - sv: Mark
+    en: Paths
+  - sv: Laddar ...
+    en: Loading ...
+  - sv: "Niv\xE5 {0}"
+    en: Level {0}
+  - sv: "Best\xE4llningar ({0})"
+    en: Orders ({0})
+  - sv: "H\xE4mta bel\xF6ning ({0})"
+    en: Claim reward ({0})
+  - sv: "M\xE5larf\xE4rg:"
+    en: 'Paint:'
+  - sv: "Originalf\xE4rg"
+    en: Original color
+  - sv: "Kostar {0}{1} \xB7 {2} \xB7 +{3} XP"
+    en: "Costs {0}{1} \xB7 {2} \xB7 +{3} XP"
+  - sv: "V\xE4xer ..."
+    en: Growing ...
+  - sv: "K\xF6 {0}/{1}"
+    en: Queue {0}/{1}
+  - sv: "Tomt. Odla och sk\xF6rda f\xF6r att fylla lagret."
+    en: Empty. Grow and harvest to fill your storage.
+  - sv: "Best\xE4llningar"
+    en: Orders
+  - sv: '{0} h {1:00} min'
+    en: '{0} h {1:00} min'
+  - sv: Laga
+    en: Repair
+  - sv: Dekorera
+    en: Decorate
+  - sv: mynt
+    en: coins
+  - sv: diamanter
+    en: gems
+  - sv: "Inte tillr\xE4ckligt med mynt."
+    en: Not enough coins.
+  - sv: "F\xF6rr\xE5det rymmer nu {0} varor."
+    en: Storage now holds {0} items.
+  - sv: "Du har inga s\xE5dana varor."
+    en: You don't have any of those.
+  - sv: "S\xE5lde {0} {1} f\xF6r {2} mynt."
+    en: Sold {0} {1} for {2} coins.
+  - sv: 'Renovera: {0}'
+    en: 'Renovate: {0}'
+  - sv: 'Recept: {0}'
+    en: 'Recipe: {0}'
+  - sv: "Nytt omr\xE5de: {0}"
+    en: 'New area: {0}'
+  - sv: "Omr\xE5det \xE4r redan uppl\xE5st."
+    en: That area is already unlocked.
+  - sv: "Kr\xE4ver niv\xE5 {0}."
+    en: Requires level {0}.
+  - sv: "Platsen \xE4r upptagen."
+    en: That spot is taken.
+  - sv: "Omr\xE5det \xE4r inte uppl\xE5st \xE4n."
+    en: That area isn't unlocked yet.
+  - sv: "Ok\xE4nt objekt."
+    en: Unknown object.
+  - sv: Du har redan max antal.
+    en: You already have the maximum.
+  - sv: "Beh\xF6ver {0}."
+    en: Needs {0}.
+  - sv: "Det h\xE4r g\xE5r inte att s\xE4lja."
+    en: This can't be sold.
+  - sv: "Inget att rensa h\xE4r."
+    en: Nothing to clear here.
+  - sv: +{0} XP
+    en: +{0} XP
+  - sv: "Bygget \xE4r redan klart."
+    en: Construction is already done.
+  - sv: "Inte tillr\xE4ckligt med diamanter."
+    en: Not enough gems.
+  - sv: "Renovering p\xE5g\xE5r redan."
+    en: A renovation is already in progress.
+  - sv: "Huset \xE4r redan klart."
+    en: The house is already finished.
+  - sv: "Beh\xF6ver {0} {1}."
+    en: Needs {0} {1}.
+  - sv: "Ingen renovering p\xE5g\xE5r."
+    en: No renovation in progress.
+  - sv: "Hela gatan lyser i f\xE4rg! Lindgatan \xE4r tillbaka."
+    en: The whole street is glowing with color! Linden Lane is back.
+  - sv: "Renovera klart huset f\xF6rst."
+    en: Finish renovating the house first.
+  - sv: "L\xE5ses upp p\xE5 niv\xE5 {0}."
+    en: Unlocks at level {0}.
+  - sv: "{0} \xE4r f\xE4rdigrenoverat!"
+    en: '{0} is fully renovated!'
+  - sv: "Inte redo att sk\xF6rdas \xE4n."
+    en: Not ready to harvest yet.
+  - sv: "F\xF6rr\xE5det \xE4r fullt. S\xE4lj varor eller bygg ut f\xF6rr\xE5det."
+    en: Storage is full. Sell items or expand your storage.
+  - sv: "V\xE4xten \xE4r redan fullvuxen."
+    en: The plant is already fully grown.
+  - sv: "Ingen produktion h\xE4r."
+    en: No production here.
+  - sv: "Byggnaden \xE4r inte klar \xE4n."
+    en: The building isn't finished yet.
+  - sv: "K\xF6n \xE4r full."
+    en: The queue is full.
+  - sv: "Inget att h\xE4mta."
+    en: Nothing to collect.
+  - sv: +{0} klara
+    en: +{0} done
+  - sv: "Inget p\xE5g\xE5r."
+    en: Nothing in progress.
+  - sv: "Du har inte alla varor \xE4n."
+    en: You don't have all the items yet.
+  - sv: "Inte redo \xE4n."
+    en: Not ready yet.
+  - sv: +{0} mynt
+    en: +{0} coins
+  - sv: granne
+    en: neighbor
+  - sv: Renovera {0} (fas {1})
+    en: Renovate {0} (phase {1})
+  - sv: Bygg {0}
+    en: Build {0}
+  - sv: "Sk\xF6rda {0}"
+    en: Harvest {0}
+  - sv: Tillverka {0}
+    en: Make {0}
+  - sv: "Leverera best\xE4llningar"
+    en: Deliver orders
+  - sv: "N\xE5 niv\xE5 {0}"
+    en: Reach level {0}
+  - sv: Samla {0}
+    en: Collect {0}
+  - sv: "St\xE4da tomterna"
+    en: Tidy up the yards
+  - sv: "Uppdraget \xE4r inte klart \xE4n."
+    en: The quest isn't finished yet.
+  - sv: Grannen
+    en: The neighbor
+  - sv: Vattna
+    en: Water
+  - sv: Rensa
+    en: Clear
+  - sv: "Du har redan h\xE4mtat dagens g\xE5va."
+    en: You've already collected today's gift.
+  - sv: "Objektet finns inte l\xE4ngre."
+    en: That object no longer exists.
+  - sv: Notiser
+    en: Notifications
+  - sv: "P\xE5"
+    en: On
+  - sv: Av
+    en: Off
+  - sv: "P\xE5minnelser n\xE4r blommor, varor och renoveringar \xE4r klara."
+    en: Reminders when flowers, goods and renovations are ready.
+  - sv: "Dags att sk\xF6rda!"
+    en: Time to harvest!
+  - sv: "Blommorna i din tr\xE4dg\xE5rd st\xE5r i full blom."
+    en: The flowers in your garden are in full bloom.
+  - sv: "Varorna \xE4r klara"
+    en: Your goods are ready
+  - sv: "Grannarna v\xE4ntar p\xE5 dina buketter och varor."
+    en: The neighbors are waiting for your bouquets and goods.
+  - sv: "Renoveringen \xE4r klar!"
+    en: The renovation is done!
+  - sv: "{0} \xE4r redo f\xF6r n\xE4sta steg."
+    en: '{0} is ready for the next step.'
+  - sv: "Bygget \xE4r klart!"
+    en: Construction is done!
+  - sv: Kom och se hur det blev.
+    en: Come and see how it turned out.
+  - sv: "Lekparken \xE4r full av liv"
+    en: The playground is full of life
+  - sv: "Det finns mynt att h\xE4mta i kvarteret."
+    en: There are coins to collect in the neighborhood.
+  - sv: "Dagens g\xE5va v\xE4ntar"
+    en: Today's gift is waiting
+  - sv: "H\xE4mta din g\xE5va och h\xE5ll ig\xE5ng serien!"
+    en: Collect your gift and keep your streak going!
+  - sv: Grannarna saknar dig
+    en: The neighbors miss you
+  - sv: "Lindgatan v\xE4ntar p\xE5 dig, {0}!"
+    en: Linden Lane is waiting for you, {0}!
+  references:
+    version: 2
+    RefIds: []

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: flower_dandelion
   fallbackName: Maskros
+  fallbackNameEn: Dandelion
   displayName:
     m_TableReference:
       m_TableCollectionName: 

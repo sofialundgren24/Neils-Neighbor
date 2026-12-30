@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RenovatableDefinition
   id: house_bungalow
   fallbackName: Bungalowen
+  fallbackNameEn: The Bungalow
   displayName:
     m_TableReference:
       m_TableCollectionName: 

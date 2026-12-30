@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: lina_hello
   fallbackName: Kvarterets lekpark
+  fallbackNameEn: The neighborhood playground
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: omar_house
   intro: "Hej! Lina fr\xE5n H\xF6rnhuset. Barnen p\xE5 gatan har ingenstans att leka. Kan vi bygga en lekpark?"
   outro: "H\xF6r du skratten? Det \xE4r ljudet av en levande gata."
+  introEn: Hi! Lina from the Corner House. The kids on the street have nowhere to play. Can we build a playground?
+  outroEn: Hear that laughter? That's the sound of a living street.
   objectives:
   - type: 1
     targetId: play_swing_set

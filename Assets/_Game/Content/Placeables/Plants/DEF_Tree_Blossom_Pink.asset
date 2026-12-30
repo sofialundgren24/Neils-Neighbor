@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: tree_blossom_pink
   fallbackName: "K\xF6rsb\xE4rstr\xE4d (rosa)"
+  fallbackNameEn: Cherry tree (pink)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

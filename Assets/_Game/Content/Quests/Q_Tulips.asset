@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: tulips
   fallbackName: Tulpaner i rabatten
+  fallbackNameEn: Tulips in the bed
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: flowershop
   intro: "En blomsteraff\xE4r beh\xF6ver blommor. Plantera tre tulpanrabatter och sk\xF6rda dem n\xE4r de blommar."
   outro: "S\xE5 r\xF6da och fina!"
+  introEn: A flower shop needs flowers. Plant three tulip beds and harvest them when they bloom.
+  outroEn: So red and pretty!
   objectives:
   - type: 1
     targetId: flower_tulip_yellow

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: path_pattern
   fallbackName: "M\xF6nstrad stenplatta"
+  fallbackNameEn: Patterned paving stone
   displayName:
     m_TableReference:
       m_TableCollectionName: 

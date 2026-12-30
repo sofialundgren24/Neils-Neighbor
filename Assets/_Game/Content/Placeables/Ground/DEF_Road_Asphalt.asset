@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: road_asphalt
   fallbackName: Gata
+  fallbackNameEn: Street
   displayName:
     m_TableReference:
       m_TableCollectionName: 

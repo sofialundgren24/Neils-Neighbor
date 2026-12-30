@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: lina_house
   fallbackName: "H\xF6rnhuset"
+  fallbackNameEn: The Corner House
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: lina_hello
   intro: "Mitt H\xF6rnhus dr\xF6mmer om vita New England-paneler. Hj\xE4lper du mig?"
   outro: "Det \xE4r som ett vykort fr\xE5n Maine!"
+  introEn: My Corner House dreams of white New England siding. Will you help me?
+  outroEn: It's like a postcard from Maine!
   objectives:
   - type: 0
     targetId: house_corner

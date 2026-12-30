@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ProductionDefinition
   id: shop_general
   fallbackName: "Kvartersaff\xE4ren"
+  fallbackNameEn: General Store
   displayName:
     m_TableReference:
       m_TableCollectionName: 

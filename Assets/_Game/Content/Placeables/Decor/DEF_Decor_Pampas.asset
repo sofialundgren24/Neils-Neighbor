@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_pampas
   fallbackName: "Pampasgr\xE4s i kruka"
+  fallbackNameEn: Pampas grass in a pot
   displayName:
     m_TableReference:
       m_TableCollectionName: 

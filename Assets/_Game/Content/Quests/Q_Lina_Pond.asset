@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: lina_pond
   fallbackName: "N\xE4ckrosdammen"
+  fallbackNameEn: The lily pond
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: lina_hello
   intro: "En damm med n\xE4ckrosor skulle g\xF6ra tr\xE4dg\xE5rden magisk."
   outro: Fiskarna har redan flyttat in.
+  introEn: A pond with water lilies would make the garden magical.
+  outroEn: The fish have already moved in.
   objectives:
   - type: 1
     targetId: water_pond

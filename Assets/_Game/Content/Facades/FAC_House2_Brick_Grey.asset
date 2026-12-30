@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.FacadeDefinition
   id: house2_brick_grey
   fallbackName: "Tegelfasad (gr\xE5)"
+  fallbackNameEn: Brick facade (grey)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

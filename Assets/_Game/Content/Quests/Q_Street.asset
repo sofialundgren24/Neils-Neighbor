@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: street
   fallbackName: "Lindgatan \xE4r tillbaka"
+  fallbackNameEn: Linden Lane is back
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: sven_hello
   intro: "Alla fem husen! Ser du vad du har gjort med v\xE5r gata, {namn}?"
   outro: "Gatan lever igen. Det h\xE4r \xE4r ditt verk."
+  introEn: All five houses! Do you see what you've done with our street, {namn}?
+  outroEn: The street is alive again. This is your doing.
   objectives:
   - type: 5
     targetId: 

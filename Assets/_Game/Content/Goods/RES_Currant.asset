@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: currant
   fallbackName: "Vinb\xE4r"
+  fallbackNameEn: Currant
   displayName:
     m_TableReference:
       m_TableCollectionName: 

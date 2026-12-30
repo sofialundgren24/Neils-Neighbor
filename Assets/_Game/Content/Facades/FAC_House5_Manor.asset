@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.FacadeDefinition
   id: house5_manor
   fallbackName: "Klassisk herrg\xE5rdstouch"
+  fallbackNameEn: Classic manor touch
   displayName:
     m_TableReference:
       m_TableCollectionName: 

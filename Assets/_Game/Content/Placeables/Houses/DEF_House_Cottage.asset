@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RenovatableDefinition
   id: house_cottage
   fallbackName: Lilla villan
+  fallbackNameEn: The Little Cottage
   displayName:
     m_TableReference:
       m_TableCollectionName: 

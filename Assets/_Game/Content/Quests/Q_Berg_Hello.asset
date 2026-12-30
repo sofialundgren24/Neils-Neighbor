@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: berg_hello
   fallbackName: Familjen Berg
+  fallbackNameEn: The Berg Family
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: villa
   intro: "Hej granne! Vi \xE4r familjen Berg i Klassiska f\xF6rortshuset. V\xE5rt hus beh\xF6ver verkligen k\xE4rlek... Hj\xE4lper du oss?"
   outro: "Barnen springer runt och skriker av gl\xE4dje. Tack!"
+  introEn: Hi neighbor! We're the Bergs in the Classic Suburban House. Our house really needs some love... Will you help us?
+  outroEn: The kids are running around screaming with joy. Thank you!
   objectives:
   - type: 0
     targetId: house_classic

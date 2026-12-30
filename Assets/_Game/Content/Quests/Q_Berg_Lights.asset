@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: berg_lights
   fallbackName: "Ljus p\xE5 gatan"
+  fallbackNameEn: Lights on the street
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: berg_hello
   intro: "Det \xE4r s\xE5 m\xF6rkt p\xE5 kv\xE4llarna. Kan du s\xE4tta upp tv\xE5 lyktstolpar?"
   outro: "Nu v\xE5gar barnen g\xE5 ut efter middagen."
+  introEn: It's so dark in the evenings. Could you put up two lamp posts?
+  outroEn: Now the kids dare to go out after dinner.
   objectives:
   - type: 1
     targetId: decor_lamp_classic

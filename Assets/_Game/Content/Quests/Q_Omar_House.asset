@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: omar_house
   fallbackName: "Tv\xE5v\xE5ningshuset"
+  fallbackNameEn: The Two-Story House
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: omar_hello
   intro: "Och mitt Tv\xE5v\xE5ningshus... det \xE4r gr\xE5tt fr\xE5n k\xE4llare till vind."
   outro: "Tv\xE5 v\xE5ningar i full f\xE4rg. Jag \xE4r m\xE5ll\xF6s."
+  introEn: And my Two-Story House... it's grey from the basement to the attic.
+  outroEn: Two floors in full color. I'm speechless.
   objectives:
   - type: 0
     targetId: house_twostory

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.CommunityDefinition
   id: community_school
   fallbackName: Skolan
+  fallbackNameEn: The School
   displayName:
     m_TableReference:
       m_TableCollectionName: 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: arrive
   fallbackName: "V\xE4lkommen till Lindgatan"
+  fallbackNameEn: Welcome to Linden Lane
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: 
   intro: "Hej och v\xE4lkommen, {namn}! Jag heter Nora och bor i Lilla villan. Gatan har varit bortgl\xF6md i \xE5ratal... B\xF6rja med att rensa ogr\xE4set. Dra fingret \xF6ver det!"
   outro: Vad snabbt det gick! Det syns redan skillnad.
+  introEn: Hi and welcome, {namn}! I'm Nora, I live in the Little Cottage. This street has been forgotten for years... Start by clearing the weeds. Swipe your finger over them!
+  outroEn: That was quick! You can already see a difference.
   objectives:
   - type: 7
     targetId: clutter_weed

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: decor_cafe_table
   fallbackName: "Caf\xE9bord med 2 stolar"
+  fallbackNameEn: "Caf\xE9 table with 2 chairs"
   displayName:
     m_TableReference:
       m_TableCollectionName: 

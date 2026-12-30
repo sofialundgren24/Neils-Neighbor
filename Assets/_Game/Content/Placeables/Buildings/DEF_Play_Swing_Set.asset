@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.CommunityDefinition
   id: play_swing_set
   fallbackName: "Gungst\xE4llning"
+  fallbackNameEn: Swing set
   displayName:
     m_TableReference:
       m_TableCollectionName: 

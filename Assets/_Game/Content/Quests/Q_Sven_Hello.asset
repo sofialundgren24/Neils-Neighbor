@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: sven_hello
   fallbackName: Bungalowen
+  fallbackNameEn: The Bungalow
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: lina_house
   intro: "...Sven. Bungalowen. Den beh\xF6ver fixas. Du verkar kunna s\xE5nt."
   outro: ...Bra gjort. Riktigt bra.
+  introEn: ...Sven. The Bungalow. It needs fixing. You seem to know how.
+  outroEn: ...Good job. Really good.
   objectives:
   - type: 0
     targetId: house_bungalow

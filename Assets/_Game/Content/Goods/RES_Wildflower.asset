@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.ResourceDefinition
   id: wildflower
   fallbackName: "\xC4ngsblomma"
+  fallbackNameEn: Wildflower
   displayName:
     m_TableReference:
       m_TableCollectionName: 

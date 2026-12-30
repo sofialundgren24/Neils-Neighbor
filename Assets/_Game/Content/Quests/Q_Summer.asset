@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: summer
   fallbackName: Midsommarfest
+  fallbackNameEn: Midsummer party
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: lina_hello
   intro: "Gatan ska ha midsommarfest! G\xF6r tv\xE5 sommararrangemang i Blomsteraff\xE4ren."
   outro: "Den b\xE4sta midsommaren p\xE5 trettio \xE5r."
+  introEn: The street is having a midsummer party! Make two summer arrangements at the Flower Shop.
+  outroEn: The best midsummer in thirty years.
   objectives:
   - type: 3
     targetId: arrangement_summer

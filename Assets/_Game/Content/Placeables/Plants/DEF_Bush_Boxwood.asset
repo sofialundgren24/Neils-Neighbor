@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: bush_boxwood
   fallbackName: Buxbom (klotformad)
+  fallbackNameEn: Boxwood (round)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: water_pond
   fallbackName: "Liten tr\xE4dg\xE5rdsdamm"
+  fallbackNameEn: Small garden pond
   displayName:
     m_TableReference:
       m_TableCollectionName: 

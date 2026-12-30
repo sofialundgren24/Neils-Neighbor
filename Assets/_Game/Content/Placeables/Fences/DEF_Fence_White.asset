@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: fence_white
   fallbackName: "Vitt tr\xE4staket"
+  fallbackNameEn: White picket fence
   displayName:
     m_TableReference:
       m_TableCollectionName: 

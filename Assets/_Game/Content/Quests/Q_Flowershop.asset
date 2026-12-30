@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: flowershop
   fallbackName: "Blomsteraff\xE4ren"
+  fallbackNameEn: The Flower Shop
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: tidy
   intro: "F\xF6rr fanns en blomsteraff\xE4r p\xE5 gatan. Bygg upp den igen! Tryck p\xE5 Bygg och v\xE4lj Kvarter."
   outro: "Blomsteraff\xE4ren \xE4r \xF6ppen igen. Jag f\xE5r t\xE5rar i \xF6gonen."
+  introEn: There used to be a flower shop on this street. Rebuild it! Tap Build and choose Neighborhood.
+  outroEn: The Flower Shop is open again. I've got tears in my eyes.
   objectives:
   - type: 1
     targetId: shop_flower

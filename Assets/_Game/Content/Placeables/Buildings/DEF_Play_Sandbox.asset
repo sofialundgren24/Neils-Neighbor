@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.CommunityDefinition
   id: play_sandbox
   fallbackName: "Sandl\xE5da med leksaker"
+  fallbackNameEn: Sandbox with toys
   displayName:
     m_TableReference:
       m_TableCollectionName: 

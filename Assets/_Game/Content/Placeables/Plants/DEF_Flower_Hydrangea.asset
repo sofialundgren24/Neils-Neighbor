@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlantDefinition
   id: flower_hydrangea
   fallbackName: "Hortensia (bl\xE5)"
+  fallbackNameEn: Hydrangea (blue)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

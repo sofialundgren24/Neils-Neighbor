@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: villa
   fallbackName: "Lilla villan f\xE5r liv"
+  fallbackNameEn: The Little Cottage comes alive
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: bouquet
   intro: "Nu \xE4r det dags. Hj\xE4lper du mig att renovera Lilla villan? Laga, m\xE5la och dekorera!"
   outro: "Titta! F\xE4rgen kommer tillbaka och mitt hus lever igen. Tack, {namn}!"
+  introEn: It's time. Will you help me renovate the Little Cottage? Repair, paint and decorate!
+  outroEn: Look! The color is coming back and my house is alive again. Thank you, {namn}!
   objectives:
   - type: 0
     targetId: house_cottage

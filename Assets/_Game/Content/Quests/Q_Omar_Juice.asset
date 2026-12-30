@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.QuestDefinition
   id: omar_juice
   fallbackName: Hemgjord must
+  fallbackNameEn: Homemade juice
   displayName:
     m_TableReference:
       m_TableCollectionName: 
@@ -30,6 +31,8 @@ MonoBehaviour:
   requiresQuest: omar_hello
   intro: "\xC4ppelmust! Ingen kan motst\xE5 hemgjord must."
   outro: "Slut p\xE5 en timme. Folk \xE4lskar det!"
+  introEn: Apple juice! Nobody can resist homemade juice.
+  outroEn: Sold out in an hour. People love it!
   objectives:
   - type: 3
     targetId: apple_juice

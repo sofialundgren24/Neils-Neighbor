@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RenovatableDefinition
   id: house_corner
   fallbackName: "H\xF6rnhuset"
+  fallbackNameEn: The Corner House
   displayName:
     m_TableReference:
       m_TableCollectionName: 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.FacadeDefinition
   id: house1_light_blue
   fallbackName: "M\xE5lade tr\xE4paneler (ljusbl\xE5)"
+  fallbackNameEn: Painted wood panels (light blue)
   displayName:
     m_TableReference:
       m_TableCollectionName: 

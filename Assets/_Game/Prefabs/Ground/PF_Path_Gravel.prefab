@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 8768398161035198804}
   - component: {fileID: 3405128022925189678}
   - component: {fileID: 5213086870137637149}
+  - component: {fileID: 2326748591876053150}
   m_Layer: 0
   m_Name: PF_Path_Gravel
   m_TagString: Untagged
@@ -174,6 +175,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17f017335c05849449907ef70b1de6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NG.World.PlaceholderMarker
+--- !u!114 &2326748591876053150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2530053204838629277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69cb3e44da612f446a76d259929ad9f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NG.World.ProceduralMotion
+  swayWhole: 0
+  swayDegrees: 1.5
+  swingDegrees: 22
+  spinDegreesPerSec: 90
+  bobHeight: 0.08
 --- !u!1 &4729925407056225872
 GameObject:
   m_ObjectHideFlags: 0

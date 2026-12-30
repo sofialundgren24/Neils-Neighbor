@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.RecipeDefinition
   id: make_plum_jam
   fallbackName: Plommonsylt
+  fallbackNameEn: Plum jam
   displayName:
     m_TableReference:
       m_TableCollectionName: 

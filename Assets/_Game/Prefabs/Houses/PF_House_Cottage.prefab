@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1213998947547551516}
   - component: {fileID: 488131273983461348}
   - component: {fileID: 7127008895920713314}
+  - component: {fileID: 3678365927314291694}
   m_Layer: 0
   m_Name: PF_House_Cottage
   m_TagString: Untagged
@@ -71,6 +72,23 @@ MonoBehaviour:
   decay: 0
   paint: {r: 1, g: 1, b: 1, a: 0}
   transformSeconds: 1.2
+--- !u!114 &3678365927314291694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6737450917336121771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69cb3e44da612f446a76d259929ad9f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NG.World.ProceduralMotion
+  swayWhole: 0
+  swayDegrees: 1.5
+  swingDegrees: 22
+  spinDegreesPerSec: 90
+  bobHeight: 0.08
 --- !u!1001 &6626188987972660367
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -26,7 +26,7 @@ namespace NG.UI
     {
         enum Window { None, Shop, Storage, Orders, Debug, Settings }
 
-        static readonly (string label, PlaceableCategory[] cats)[] ShopTabs =
+        static (string label, PlaceableCategory[] cats)[] ShopTabs => new (string label, PlaceableCategory[] cats)[]
         {
             (Loc.T("Kvarter"), new[] { PlaceableCategory.Production, PlaceableCategory.Community, PlaceableCategory.House }),
             (Loc.T("Blommor"), new[] { PlaceableCategory.Plant }),

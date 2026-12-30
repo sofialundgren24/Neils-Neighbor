@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 4531791630734393958}
   - component: {fileID: 4515128019127083373}
   - component: {fileID: 4666825429506711372}
+  - component: {fileID: 7726124441106904146}
   m_Layer: 0
   m_Name: PF_Decor_Hanging_Pot
   m_TagString: Untagged
@@ -264,6 +265,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17f017335c05849449907ef70b1de6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NG.World.PlaceholderMarker
+--- !u!114 &7726124441106904146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548113191598313086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69cb3e44da612f446a76d259929ad9f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NG.World.ProceduralMotion
+  swayWhole: 0
+  swayDegrees: 1.5
+  swingDegrees: 22
+  spinDegreesPerSec: 90
+  bobHeight: 0.08
 --- !u!1 &7780013418702605344
 GameObject:
   m_ObjectHideFlags: 0

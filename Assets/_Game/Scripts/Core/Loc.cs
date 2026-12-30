@@ -19,7 +19,14 @@ namespace NG.Core
         const string PrefKey = "ng_language";
         static readonly Dictionary<string, string> English = new Dictionary<string, string>();
 
-        public static Lang Current { get; private set; } = Detect();
+        // Läses först när språket behövs. Unity förbjuder PlayerPrefs medan scenens skript skapas,
+        // så en statisk startvärdering här kraschar GameUI.
+        static Lang? _current;
+        public static Lang Current
+        {
+            get => _current ??= Detect();
+            private set => _current = value;
+        }
         public static bool IsEnglish => Current == Lang.En;
 
         /// <summary>Sparat val, annars telefonens språk: svenska för svenska telefoner, annars engelska.</summary>
@@ -58,6 +65,6 @@ namespace NG.Core
         public static string Pick(string sv, string en) => IsEnglish && !string.IsNullOrEmpty(en) ? en : sv;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() => Current = Detect();
+        static void Reset() => _current = null;
     }
 }

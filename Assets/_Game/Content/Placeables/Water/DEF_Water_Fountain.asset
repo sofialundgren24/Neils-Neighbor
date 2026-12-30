@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NG.Data.PlaceableDefinition
   id: water_fountain
   fallbackName: Klassisk springbrunn
+  fallbackNameEn: Classic fountain
   displayName:
     m_TableReference:
       m_TableCollectionName: 
