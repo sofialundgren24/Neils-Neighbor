@@ -12,6 +12,7 @@ Shader "NG/Stylized"
     Properties
     {
         [MainTexture] _BaseMap ("Palette", 2D) = "white" {}
+        [NoScaleOffset] _PaintMask ("Paint Mask (white = paintable)", 2D) = "black" {}
         [MainColor] _BaseColor ("Tint", Color) = (1,1,1,1)
 
         [Header(Ramp)]
@@ -53,6 +54,7 @@ Shader "NG/Stylized"
 
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_PaintMask);
 
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
@@ -162,7 +164,9 @@ Shader "NG/Stylized"
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
 
                 // Spelarens målarfärg på maskade ytor (vertexfärg B). Behåll palettens ljusgradient.
-                half paintMask = input.color.b * _PaintColor.a;
+                // Masken kommer från vertexfärg B eller från texturen T_<Namn>_Mask (vitt = målbart).
+                half maskTex = SAMPLE_TEXTURE2D(_PaintMask, sampler_BaseMap, input.uv).r;
+                half paintMask = max(input.color.b, maskTex) * _PaintColor.a;
                 half lumaBase = dot(albedo, half3(0.299h, 0.587h, 0.114h));
                 half3 painted = _PaintColor.rgb * saturate(0.6h + lumaBase * 0.5h);
                 albedo = lerp(albedo, painted, paintMask);

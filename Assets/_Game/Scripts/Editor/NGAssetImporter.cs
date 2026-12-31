@@ -185,6 +185,8 @@ namespace NG.EditorTools
         {
             string file = Path.GetFileNameWithoutExtension(path);
             string baseName = file.Substring(2);
+            // T_House_Classic_Mask hör till modellen House_Classic.
+            if (baseName.EndsWith(MaskSuffix)) baseName = baseName.Substring(0, baseName.Length - MaskSuffix.Length);
             if (!path.StartsWith(NGEditorPaths.Incoming + "/")) return baseName;
             NGEditorPaths.EnsureFolder(NGEditorPaths.ModelTextures);
             string target = NGEditorPaths.ModelTextures + "/" + Path.GetFileName(path);
@@ -204,6 +206,18 @@ namespace NG.EditorTools
             return baseName;
         }
 
+        const string MaskSuffix = "_Mask";
+
+        static Texture2D LoadModelTexture(string name)
+        {
+            foreach (var ext in new[] { ".png", ".tga", ".jpg" })
+            {
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(NGEditorPaths.ModelTextures + "/T_" + name + ext);
+                if (tex != null) return tex;
+            }
+            return null;
+        }
+
         /// <summary>
         /// Material för en modell med egen målad textur: kopia av basmaterialet med texturen som _BaseMap.
         /// Utan textur delar alla modeller palettmaterialet (bäst för prestanda).
@@ -211,12 +225,7 @@ namespace NG.EditorTools
         static Material MaterialFor(string baseName, Material baseMaterial)
         {
             if (baseMaterial == null) return null;
-            Texture2D tex = null;
-            foreach (var ext in new[] { ".png", ".tga", ".jpg" })
-            {
-                tex = AssetDatabase.LoadAssetAtPath<Texture2D>(NGEditorPaths.ModelTextures + "/T_" + baseName + ext);
-                if (tex != null) break;
-            }
+            var tex = LoadModelTexture(baseName);
             if (tex == null) return baseMaterial;
 
             NGEditorPaths.EnsureFolder(NGEditorPaths.ModelMaterials);
@@ -229,6 +238,7 @@ namespace NG.EditorTools
                 AssetDatabase.CreateAsset(mat, path);
             }
             mat.SetTexture("_BaseMap", tex);
+            mat.SetTexture("_PaintMask", LoadModelTexture(baseName + MaskSuffix)); // null = inget går att måla om
             EditorUtility.SetDirty(mat);
             return mat;
         }

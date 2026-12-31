@@ -57,6 +57,16 @@ namespace NG.Game
         public QuestProgress CurrentFocus() =>
             Active.FirstOrDefault(q => !IsComplete(q) && !string.IsNullOrEmpty(Def(q)?.focus));
 
+        /// <summary>Har spelaren fått (eller klarat) ett uppdrag med ett sådant mål? UI:t visar knappar först då.</summary>
+        public bool HasReached(ObjectiveType type) => _defs.Values.Any(d =>
+            d.objectives.Any(o => o.type == type) &&
+            (_s.State.completedQuests.Contains(d.Id) || Active.Any(q => q.questId == d.Id)));
+
+        /// <summary>Nivån då nästa uppdrag öppnas, eller 0 om inga fler finns.</summary>
+        public int NextQuestLevel() => _defs.Values
+            .Where(d => d.unlockLevel > _s.Progression.Level && !_s.State.completedQuests.Contains(d.Id))
+            .Select(d => d.unlockLevel).DefaultIfEmpty(0).Min();
+
         // ---------- Framsteg ----------
 
         public int Progress(QuestProgress q, int index)

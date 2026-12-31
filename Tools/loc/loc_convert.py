@@ -17,7 +17,7 @@ SCRIPTS = ROOT / "Assets" / "_Game" / "Scripts"
 TABLE = ROOT / "Assets" / "_Game" / "Data" / "translations.csv"
 
 FILES = [
-    "UI/GameUI.cs", "UI/GameHud.cs",
+    "UI/GameUI.cs", "UI/GameHud.cs", "UI/QuestGuide.cs",
     "Game/WalletService.cs", "Game/InventoryService.cs", "Game/ProgressionService.cs", "Game/WorldService.cs",
     "Game/RenovationService.cs", "Game/GrowthService.cs", "Game/ProductionService.cs", "Game/OrderService.cs",
     "Game/CommunityService.cs", "Game/DailyRewardService.cs", "Game/GameSession.cs",

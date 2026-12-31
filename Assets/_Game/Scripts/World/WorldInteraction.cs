@@ -86,6 +86,13 @@ namespace NG.World
             SelectedExpansion = null;
         }
 
+        /// <summary>Markera ett låst område (skylten i dimman).</summary>
+        public void SelectExpansion(MapExpansion expansion)
+        {
+            SelectedId = null;
+            SelectedExpansion = expansion;
+        }
+
         public void ClearSelection()
         {
             SelectedId = null;
@@ -110,6 +117,11 @@ namespace NG.World
         {
             var o = _s.World.Get(instanceId);
             if (o == null) return;
+            if (!_s.World.CanMove(o, out var reason))
+            {
+                GameSession.Message(reason);
+                return;
+            }
             CancelPlacing();
             PlacingDef = _s.World.Def(o);
             MovingId = instanceId;
@@ -237,7 +249,19 @@ namespace NG.World
         {
             if (_cam == null) return false;
             var ray = _cam.ScreenPointToRay(screenPos);
-            if (!Physics.Raycast(ray, out var hit, 1000f)) return false;
+            if (!_toolDrag)
+            {
+                // Första trycket: bara skräp som syns. Ett tryck på ett hus ska markera huset.
+                return Physics.Raycast(ray, out var first, 1000f) && TryClear(first);
+            }
+            // Mitt i ett drag: nå även skräp som ligger bakom hus och träd.
+            bool any = false;
+            foreach (var hit in Physics.RaycastAll(ray, 1000f)) any |= TryClear(hit);
+            return any;
+        }
+
+        bool TryClear(RaycastHit hit)
+        {
             var wo = hit.collider.GetComponentInParent<WorldObject>();
             if (wo == null) return false;
             var o = _s.World.Get(wo.InstanceId);
@@ -326,6 +350,13 @@ namespace NG.World
                 foreach (var c in _ghost.GetComponentsInChildren<Collider>()) c.enabled = false;
                 if (_ghost.TryGetComponent<PlaceableView>(out var view))
                 {
+                    var moving = _s.World.Get(MovingId);
+                    if (moving != null)
+                    {
+                        // Flytt: spöket ska se ut precis som objektet gör just nu.
+                        _world.ApplyLook(view, moving, false);
+                        return;
+                    }
                     view.CompleteRenovation(false);
                     // Visa den färdiga varianten (sista fasen/stadiet) i butiken.
                     if (def is RenovatableDefinition rd && rd.phases.Length > 0) view.ShowVariant(rd.phases[rd.phases.Length - 1].variantName);

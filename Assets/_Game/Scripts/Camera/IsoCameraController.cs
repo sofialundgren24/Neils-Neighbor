@@ -49,6 +49,25 @@ namespace NG.CameraControl
         }
         float _lastPinchDistance;
 
+        // Mjuk kameraresa ("Visa mig"). Avbryts så fort spelaren själv rör kameran.
+        Vector3? _glideTarget;
+        const float GlideSpeed = 6f;
+
+        /// <summary>Glider mjukt tills kameran tittar på en punkt på marken.</summary>
+        public void GlideTo(Vector3 groundPoint) => _glideTarget = new Vector3(
+            Mathf.Clamp(groundPoint.x, boundsMin.x, boundsMax.x), 0f,
+            Mathf.Clamp(groundPoint.z, boundsMin.y, boundsMax.y));
+
+        void UpdateGlide()
+        {
+            if (_glideTarget == null) return;
+            if (!TryGround(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f), out var focus)) return;
+            var left = _glideTarget.Value - focus;
+            left.y = 0f;
+            if (left.magnitude < 0.05f) { _glideTarget = null; return; }
+            transform.position += left * (1f - Mathf.Exp(-GlideSpeed * Time.unscaledDeltaTime));
+        }
+
         void Awake()
         {
             _cam = GetComponent<Camera>();
@@ -62,6 +81,7 @@ namespace NG.CameraControl
         {
             if (Touch.activeTouches.Count > 0) HandleTouch();
             else HandleMouseAndKeyboard();
+            UpdateGlide();
             ClampPosition();
         }
 
@@ -123,6 +143,7 @@ namespace NG.CameraControl
             if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1;
             if (move != Vector2.zero)
             {
+                _glideTarget = null;
                 Vector3 right = Flat(transform.right);
                 Vector3 forward = Flat(transform.forward);
                 float speed = keyPanSpeed * (_cam.orthographicSize / 12f);
@@ -139,6 +160,7 @@ namespace NG.CameraControl
         void PanScreen(Vector2 from, Vector2 to)
         {
             if (!TryGround(from, out var a) || !TryGround(to, out var b)) return;
+            if ((to - from).sqrMagnitude > 0.01f) _glideTarget = null;
             transform.position += a - b;
         }
 

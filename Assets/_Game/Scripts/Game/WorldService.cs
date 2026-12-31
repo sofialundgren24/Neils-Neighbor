@@ -204,10 +204,28 @@ namespace NG.Game
             EventBus.Publish(new ObjectPlaced(o.instanceId));
         }
 
+        /// <summary>Får objektet flyttas? Grå hus och annat som inte är återställt står kvar tills det fått färg.</summary>
+        public bool CanMove(PlacedObjectState o, out string reason)
+        {
+            reason = null;
+            var def = Def(o);
+            if (def == null) { reason = Loc.T("Okänt objekt."); return false; }
+            if (def is ClutterDefinition) { reason = Loc.T("Det här ska rensas, inte flyttas."); return false; }
+            if (o.renovation != null && !o.renovation.complete)
+            {
+                reason = _s.Progression.Level < def.unlockLevel
+                    ? Loc.F("Huset öppnas på nivå {0}.", def.unlockLevel)
+                    : Loc.T("Renovera klart huset, sedan kan du flytta det.");
+                return false;
+            }
+            if (o.decayed) { reason = Loc.T("Kan flyttas när det har fått tillbaka färgen."); return false; }
+            return true;
+        }
+
         public Result Move(PlacedObjectState o, int x, int y, int rotation)
         {
+            if (!CanMove(o, out var blocked)) return Result.Fail(blocked);
             var def = Def(o);
-            if (def == null) return Result.Fail(Loc.T("Okänt objekt."));
             if (!IsSpotFree(def, x, y, rotation, o.instanceId, out var reason)) return Result.Fail(reason);
             _grid.Free(o.x, o.y, def.footprint, o.rotation);
             o.x = x;

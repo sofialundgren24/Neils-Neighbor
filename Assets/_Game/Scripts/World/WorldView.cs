@@ -25,6 +25,9 @@ namespace NG.World
         readonly Dictionary<string, PlaceableView> _views = new Dictionary<string, PlaceableView>();
         readonly HashSet<string> _loading = new HashSet<string>();
         readonly Dictionary<string, GameObject> _overlays = new Dictionary<string, GameObject>();
+        readonly Dictionary<string, LockedAreaFog> _fogs = new Dictionary<string, LockedAreaFog>();
+        static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        static readonly Color LockedGround = new Color(0.66f, 0.77f, 0.78f); // sval mark under dimman
 
         public void Bind(GameSession session)
         {
@@ -127,6 +130,11 @@ namespace NG.World
                 Destroy(go);
                 _overlays.Remove(e.ExpansionId);
             }
+            if (_fogs.TryGetValue(e.ExpansionId, out var fog))
+            {
+                _fogs.Remove(e.ExpansionId);
+                if (fog != null) fog.Dissolve();
+            }
         }
 
         // ---------- Skapa och uppdatera ----------
@@ -198,7 +206,14 @@ namespace NG.World
 
             v.transform.SetPositionAndRotation(
                 _s.World.CellToWorld(def, o.x, o.y, o.rotation), WorldService.RotationOf(o.rotation));
+            ApplyLook(v, o, animate);
+        }
 
+        /// <summary>Bara utseendet (variant, gråhet, målarfärg), inte platsen. Används också av spöket vid flytt.</summary>
+        public void ApplyLook(PlaceableView v, PlacedObjectState o, bool animate)
+        {
+            var def = _s.World.Def(o);
+            if (def == null) return;
             bool building = o.build != null;
 
             if (_s.Renovation.IsRenovatable(o))
@@ -244,8 +259,17 @@ namespace NG.World
             go.transform.position = origin + new Vector3(
                 e.area.x * PlotGrid.CellSize + size.x * 0.5f, 0.01f, e.area.y * PlotGrid.CellSize + size.z * 0.5f);
             go.transform.localScale = size;
-            if (lockedAreaMaterial != null) go.GetComponent<Renderer>().sharedMaterial = lockedAreaMaterial;
+            var ground = go.GetComponent<Renderer>();
+            if (lockedAreaMaterial != null) ground.sharedMaterial = lockedAreaMaterial;
+            var tint = new MaterialPropertyBlock();
+            tint.SetColor(BaseColorId, LockedGround);
+            ground.SetPropertyBlock(tint);
             _overlays[e.id] = go;
+
+            // Samma mjuka partikelmaterial som effekterna i Juice.
+            var fogMaterial = TryGetComponent<Juice>(out var juice) ? juice.particleMaterial : null;
+            var fog = LockedAreaFog.Create(_overlayRoot, go.transform.position, new Vector2(size.x, size.z), fogMaterial);
+            if (fog != null) _fogs[e.id] = fog;
         }
     }
 }

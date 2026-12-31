@@ -77,6 +77,17 @@ Spelet gör dessutom `Phase0` grå automatiskt, så den behöver inte målas gr�
 - Alla varianter (Phase0–3, Scaffold) kan dela samma textur. Lägg dem bredvid varandra i UV:n.
 - **Ett material** per modell.
 
+### 3b. Färgbyte: gör väggarna målbara (bara hus)
+Spelaren ska kunna byta fasadfärg. Du gör **en** modell; spelet lägger på färgen. Då behöver spelet veta vilka ytor som får färgas:
+
+1. Måla klart den vanliga texturen `T_House_Classic.png`. Gör väggarna ljusa (nästan vita med mjuka skuggor), så blir färgerna rena.
+2. Skapa en ny bild i Blender, lika stor, helt **svart**. Döp den till `T_House_Classic_Mask.png`.
+3. Måla **vitt** på väggarna i *Texture Paint*. Tak, fönster, dörrar och knutar ska förbli svarta.
+4. Lägg masken i `Art/Incoming` tillsammans med modellen och texturen.
+
+Färgerna som går att välja står i `Assets/_Game/Data/facades.csv`: en rad per färg, med hus, nivå och pris.
+Utan mask fungerar huset ändå, men då går det inte att måla om.
+
 ### 4. Exportera
 - *File → Export → FBX*:
   - *Limit to: Selected Objects* (markera alla varianter)
@@ -157,6 +168,21 @@ Du behöver inte animera i Blender för det mesta. Spelet sköter det i kod:
 | `Sway_` | Vajar svagt | flagga, tvättlina, hög blomma | där den sitter fast |
 
 Exempel: gungställningen har ett objekt `Swing_Seat` (rep + säte) med origo uppe i bommen.
+
+**Ändra studsen:** den finns i `Assets/_Game/Scripts/World/PlaceableView.cs`.
+- `Bounce(float strength = 0.12f)`: hur mycket objektet trycks ihop. Prova 0.2 för mer, 0.06 för mindre.
+- `0.35f` i `BounceRoutine`: hur många sekunder studsen tar.
+
+Vill du animera studsen själv i Blender, sätt nyckelbilder på skalan (*I → Scale*) med origo vid marken:
+
+| Bild (30 fps) | Höjd (Z) | Bredd (X, Y) |
+| --- | --- | --- |
+| 1 | 1,00 | 1,00 |
+| 4 | 0,88 | 1,08 |
+| 8 | 1,07 | 0,95 |
+| 11 | 1,00 | 1,00 |
+
+När det blir bredare ska det bli lägre, och tvärtom. Det är det som ger den mjuka känslan.
 
 **Riktiga animationer** (grannarna som går, en dörr som öppnas, en hund som viftar på svansen) görs i Blender:
 1. Rigga med *Rigify* (människor) eller några enkla ben (djur, dörrar).

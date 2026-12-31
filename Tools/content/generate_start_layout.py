@@ -25,6 +25,26 @@ ROAD_Y = 36
 BACK_TREES = ["tree_birch", "tree_maple", "tree_oak", "tree_birch", "tree_maple"]
 
 
+CAMERA_CLIMB = 0.2887  # meter som siktlinjen stiger per cell mot kameran (30 graders vinkel, cell 0,5 m)
+
+
+def heights():
+    rows = csv.DictReader(l for l in CONTENT.open(encoding="utf-8") if not l.startswith("#"))
+    return {r["id"]: float(r["height"] or 0) for r in rows}
+
+
+def hidden(x, y, w, h, occupied, height):
+    """Sant om hus, träd eller buskar skymmer någon del av rutan. Kameran står åt -x/-y."""
+    for px, py in ((x, y), (x + w, y), (x, y + h), (x + w, y + h), (x + w / 2, y + h / 2)):
+        d = 0.0
+        while d < 30:
+            blocker = occupied.get((int(px - d * 0.7071), int(py - d * 0.7071)))
+            if blocker and not blocker.startswith(("fence_", "clutter_", "decor_lamp")) and height[blocker] > d * CAMERA_CLIMB + 0.1:
+                return True
+            d += 0.25
+    return False
+
+
 def footprints():
     rows = csv.DictReader(l for l in CONTENT.open(encoding="utf-8") if not l.startswith("#"))
     fp = {r["id"]: (int(r["w"]), int(r["h"])) for r in rows}
@@ -35,6 +55,7 @@ def footprints():
 def main():
     rnd = random.Random(7)
     fp = footprints()
+    height = heights()
     occupied = {}
     rows = []
 
@@ -52,7 +73,7 @@ def main():
         rows.append([id_, x, y, rot, decayed])
 
     def try_add(id_, x, y, decayed=0):
-        if fits(id_, x, y)[0]:
+        if fits(id_, x, y)[0] and not hidden(x, y, *fp[id_], occupied, height):
             add(id_, x, y, decayed)
             return True
         return False
@@ -82,10 +103,10 @@ def main():
         # Baksidan: ett grått träd.
         add(BACK_TREES[i], hx + 3, 57)
 
-    # Ogräs och torrt gräs (tutorialen): spritt över tomterna, inte på gata eller hus.
+    # Ogräs och torrt gräs (tutorialen): spritt över tomterna där det syns, aldrig gömt bakom husen.
     weeds = dry = 0
     attempts = 0
-    while (weeds < 24 or dry < 18) and attempts < 5000:
+    while (weeds < 24 or dry < 18) and attempts < 50000:
         attempts += 1
         x = rnd.randint(16, 78)
         y = rnd.choice([rnd.randint(41, 43), rnd.randint(55, 66), rnd.randint(20, 33)])

@@ -66,6 +66,16 @@ namespace NG.UI
         Button _buildButton, _ordersButton, _storageButton;
         Label _pointer;
 
+        // Guiden: raden "Nästa: ..." och skyltarna över låsta områden
+        QuestGuide _guide;
+        GuideStep _step;
+        float _nextGuideUpdate;
+        VisualElement _guidePanel;
+        Label _guideText;
+        Button _guideButton;
+        string _shopHighlightId;
+        readonly List<(MapExpansion area, Button sign)> _signs = new List<(MapExpansion, Button)>();
+
         // Bindningar per del
         readonly Binder _topBinder = new Binder();
         readonly Binder _questBinder = new Binder();
@@ -139,12 +149,15 @@ namespace NG.UI
             _bottomBar.Add(_buildButton);
             _paintButton = Btn(Loc.T("Måla"), () => { _paintMode = !_paintMode; _ia.ClearSelection(); }, "btn", "btn-big", "btn-paint");
             _bottomBar.Add(_paintButton);
-            var boardButton = Btn(Loc.T("Tavlan"), () => Toggle(Window.Orders), "btn", "btn-big");
-            _bottomBar.Add(boardButton);
-            _bottomBar.Add(Btn(Loc.T("Foto"), TakePhoto, "btn", "btn-big"));
+            var photoButton = Btn(Loc.T("Foto"), TakePhoto, "btn", "btn-big");
+            _bottomBar.Add(photoButton);
             _topBinder.Add(() =>
             {
-                boardButton.style.display = _s.Orders.IsUnlocked ? DisplayStyle.Flex : DisplayStyle.None;
+                // Knappar visas först när de behövs, så att starten inte blir rörig.
+                bool anyHouseDone = _s.World.Objects.Any(o => o.renovation != null && o.renovation.complete);
+                Show(_buildButton, _s.Quests.HasReached(ObjectiveType.Own) || _s.Progression.Level >= 2);
+                Show(_paintButton, anyHouseDone);
+                Show(photoButton, anyHouseDone);
                 _paintButton.EnableInClassList("tab-active", _paintMode);
                 _paintButton.text = _paintMode ? Loc.T("Klar") : Loc.T("Måla");
             });
@@ -153,6 +166,8 @@ namespace NG.UI
             _paintBanner.pickingMode = PickingMode.Ignore;
             _root.Add(_paintBanner);
             _placingBar = Panel("placing-bar");
+            BuildGuide();
+            BuildSigns();
             _windowLayer = Layer("windows");
             _toastLayer = Layer("toasts");
             _toastLayer.AddToClassList("toasts");
@@ -163,7 +178,7 @@ namespace NG.UI
 
             InputGate.UiHitTest = IsOverUi;
 
-            Sub<QuestsChanged>(_ => _dirtyQuests = true);
+            Sub<QuestsChanged>(_ => { _dirtyQuests = true; _nextGuideUpdate = 0f; });
             Sub<ObjectChanged>(e => { if (e.InstanceId == _ia.SelectedId) _dirtySelection = true; });
             Sub<ObjectRemoved>(_ => _dirtySelection = true);
             Sub<InventoryChanged>(_ => { _dirtyWindow = true; _dirtySelection = true; });
@@ -223,7 +238,9 @@ namespace NG.UI
             _windowBinder.Run();
             _modalBinder.Run();
 
+            UpdateGuide();
             UpdateBubbles();
+            UpdateSigns();
             UpdatePointer();
             UpdateToasts();
             UpdateFloats();
@@ -351,22 +368,26 @@ namespace NG.UI
 
             var daily = Btn(Loc.T("Dagens gåva"), () => { _showDaily = true; _dirtyModal = true; }, "btn", "btn-gold");
             bar.Add(daily);
-            _topBinder.Add(() => daily.style.display = _s.Daily.CanClaim ? DisplayStyle.Flex : DisplayStyle.None);
+            _topBinder.Add(() => Show(daily, _s.Daily.CanClaim && _s.Progression.Level >= 1));
 
             _storageButton = Btn(Loc.T("Lager"), () => Toggle(Window.Storage), "btn");
             bar.Add(_storageButton);
+            _topBinder.Add(() => Show(_storageButton, _s.Inventory.Total > 0 || _s.Quests.HasReached(ObjectiveType.Harvest)));
             _ordersButton = Btn(Loc.T("Grannskapstavlan"), () => Toggle(Window.Orders), "btn");
             bar.Add(_ordersButton);
             _topBinder.Add(() =>
             {
                 _ordersButton.text = Loc.F("Grannskapstavlan ({0})", _s.Orders.Orders.Count);
-                _ordersButton.style.display = _s.Orders.IsUnlocked ? DisplayStyle.Flex : DisplayStyle.None;
+                Show(_ordersButton, _s.Orders.IsUnlocked && (_s.Quests.HasReached(ObjectiveType.Deliver) || _s.Progression.Level >= 2));
             });
             bar.Add(Btn(Loc.T("Meny"), () => Toggle(Window.Settings), "btn"));
         }
 
+        static void Show(VisualElement e, bool visible) => e.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+
         void Toggle(Window w)
         {
+            _shopHighlightId = null;
             _window = _window == w ? Window.None : w;
             _dirtyWindow = true;
         }
@@ -394,7 +415,7 @@ namespace NG.UI
                 for (int i = 0; i < def.objectives.Length; i++)
                 {
                     int index = i;
-                    var line = Text("", "small");
+                    var line = Text("", "text");
                     card.Add(line);
                     _questBinder.Add(() => line.text = "• " + _s.Quests.Describe(q, index));
                 }
@@ -449,7 +470,8 @@ namespace NG.UI
             else p.Add(Text(Loc.F("Skönhet +{0}", def.beautyScore), "small"));
 
             var row = Row();
-            row.Add(Btn(Loc.T("Flytta"), () => _ia.BeginMove(o.instanceId), "btn", "grow"));
+            if (_s.World.CanMove(o, out var fixedReason)) row.Add(Btn(Loc.T("Flytta"), () => _ia.BeginMove(o.instanceId), "btn", "grow"));
+            else p.Add(Text(fixedReason, "small"));
             if (_s.World.CanSell(o))
                 row.Add(Btn(Loc.F("Sälj (+{0})", _s.World.SellValue(o)), () => Report(_s.World.Sell(o)), "btn", "grow"));
             p.Add(row);
@@ -719,6 +741,7 @@ namespace NG.UI
                     _dirtyWindow = true;
                     _ia.BeginPlace(def);
                 }, "btn", "shop-item");
+                if (def.Id == _shopHighlightId) item.AddToClassList("shop-target");
                 grid.Add(item);
                 _windowBinder.Add(() => item.SetEnabled(_s.World.CanBuy(def, out _)));
             }
@@ -1143,6 +1166,8 @@ namespace NG.UI
                     else if (_s.Growth.CanHarvest(o)) { text = Loc.T("Skörda"); action = () => Report(_s.Growth.Harvest(obj)); }
                     else if (_s.Community.CanCollect(o)) { text = Loc.T("Hämta"); action = () => Report(_s.Community.Collect(obj)); }
                     else if (_s.Production.IsWorking(o)) text = Fmt.Duration(_s.Production.CurrentRemaining(o));
+                    else if (o.renovation != null && !o.renovation.complete && _s.World.Def(o)?.unlockLevel > _s.Progression.Level)
+                        text = Loc.F("Nivå {0}", _s.World.Def(o).unlockLevel);
                     else if (_s.Renovation.CanStartNext(o, out _)) { text = Loc.T("Renovera!"); action = () => _ia.Select(obj.instanceId); }
                     if (text == null || !_world.TryGetTop(o.instanceId, out var top)) continue;
                     var world = top + Vector3.up * 0.3f;
@@ -1173,28 +1198,126 @@ namespace NG.UI
             return slot;
         }
 
-        /// <summary>Tutorial: "Här!" pekar på det som det första uppdraget handlar om.</summary>
+        // ---------- Guiden ----------
+
+        void BuildGuide()
+        {
+            _guide = new QuestGuide(_s, NearestClutter);
+            _guidePanel = Panel("guide");
+            _guideText = Text("", "guide-text");
+            _guideText.AddToClassList("grow");
+            _guidePanel.Add(_guideText);
+            _guideButton = Btn("", RunGuideAction, "btn", "btn-primary");
+            _guidePanel.Add(_guideButton);
+        }
+
+        void UpdateGuide()
+        {
+            // Fem gånger i sekunden räcker: texten innehåller bara nedräkningar i hela sekunder.
+            if (Time.unscaledTime >= _nextGuideUpdate)
+            {
+                _nextGuideUpdate = Time.unscaledTime + 0.2f;
+                _step = _guide.Current();
+                if (_step != null)
+                {
+                    _guideText.text = _step.Action == GuideAction.Claim ? _step.Text : Loc.F("Nästa: {0}", _step.Text);
+                    _guideButton.text = _step.Button ?? "";
+                    Show(_guideButton, _step.Action != GuideAction.None);
+                }
+            }
+            Show(_guidePanel, _step != null && _shownModalKey == null && _window == Window.None && !_paintMode &&
+                              _ia.CurrentMode == WorldInteraction.Mode.Idle);
+        }
+
+        void RunGuideAction()
+        {
+            var step = _step;
+            if (step == null) return;
+            _nextGuideUpdate = 0f;
+            switch (step.Action)
+            {
+                case GuideAction.Claim: Report(_s.Quests.Claim(step.Quest)); break;
+                case GuideAction.OpenOrders: _window = Window.Orders; _dirtyWindow = true; break;
+                case GuideAction.OpenShop:
+                    _shopTab = Mathf.Max(0, Array.FindIndex(ShopTabs, t => t.cats.Contains(step.ShopItem.category)));
+                    _shopHighlightId = step.ShopItem.Id;
+                    _window = Window.Shop;
+                    _dirtyWindow = true;
+                    break;
+                case GuideAction.Show:
+                    var t = step.Target;
+                    if (_cam != null && _cam.TryGetComponent<NG.CameraControl.IsoCameraController>(out var cam))
+                        cam.GlideTo(_s.World.CellToWorld(_s.World.Def(t), t.x, t.y, t.rotation));
+                    if (step.Select) _ia.Select(t.instanceId);
+                    else _ia.ClearSelection();
+                    break;
+            }
+        }
+
+        // ---------- Skyltar i dimman ----------
+
+        void BuildSigns()
+        {
+            _signs.Clear();
+            foreach (var e in _s.Config.expansions)
+            {
+                if (_s.World.IsExpansionUnlocked(e)) continue;
+                var area = e;
+                var sign = Btn("", () => _ia.SelectExpansion(area), "btn", "area-sign");
+                _bubbleLayer.Add(sign);
+                _signs.Add((area, sign));
+            }
+        }
+
+        void UpdateSigns()
+        {
+            var panel = _root.panel;
+            bool hide = panel == null || _cam == null || _shownModalKey != null || _ia.CurrentMode == WorldInteraction.Mode.Placing;
+            foreach (var (area, sign) in _signs)
+            {
+                bool visible = !hide && !_s.World.IsExpansionUnlocked(area);
+                Show(sign, visible);
+                if (!visible) continue;
+                bool ready = _s.Progression.Level >= area.requiredLevel;
+                sign.text = ready
+                    ? Loc.F("{0}\nLås upp · {1} mynt", area.DisplayName, area.coinCost)
+                    : Loc.F("{0}\nÖppnas på nivå {1}", area.DisplayName, area.requiredLevel);
+                sign.EnableInClassList("area-sign-ready", ready);
+
+                // Skylten står i områdets del närmast kartans mitt, så att den syns från gatan.
+                const int inset = 8;
+                var r = area.area;
+                float cx = Mathf.Clamp(_s.Config.mapSize.x * 0.5f, r.xMin + inset, r.xMax - inset);
+                float cy = Mathf.Clamp(_s.Config.mapSize.y * 0.5f, r.yMin + inset, r.yMax - inset);
+                var world = _s.Config.MapOriginWorld + new Vector3(cx, 0f, cy) * NG.World.PlotGrid.CellSize;
+                var pos = RuntimePanelUtils.CameraTransformWorldToPanel(panel, world, _cam);
+                sign.style.left = pos.x;
+                sign.style.top = pos.y;
+                sign.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
+            }
+        }
+
+        /// <summary>"Här!" pekar på det som guiden handlar om.</summary>
         void UpdatePointer()
         {
-            _pointer.style.display = DisplayStyle.None;
-            if (_shownModalKey != null || _window != Window.None || _ia.CurrentMode != WorldInteraction.Mode.Idle) return;
-            string focus = _s.Quests.Def(_s.Quests.CurrentFocus())?.focus;
-            if (string.IsNullOrEmpty(focus)) return;
+            Show(_pointer, false);
+            if (_step == null || _shownModalKey != null || _window != Window.None || _paintMode ||
+                _ia.CurrentMode != WorldInteraction.Mode.Idle) return;
 
             Vector2 anchor;
             bool below = false;
-            if (focus == "ui:build") anchor = new Vector2(_buildButton.worldBound.center.x, _buildButton.worldBound.yMin);
-            else if (focus == "ui:orders") { anchor = new Vector2(_ordersButton.worldBound.center.x, _ordersButton.worldBound.yMax); below = true; }
-            else if (focus == "ui:storage") { anchor = new Vector2(_storageButton.worldBound.center.x, _storageButton.worldBound.yMax); below = true; }
-            else
+            if (_step.Action == GuideAction.OpenShop) anchor = new Vector2(_buildButton.worldBound.center.x, _buildButton.worldBound.yMin);
+            else if (_step.Action == GuideAction.OpenOrders) { anchor = new Vector2(_ordersButton.worldBound.center.x, _ordersButton.worldBound.yMax); below = true; }
+            else if (_step.Action == GuideAction.Show)
             {
-                var o = NearestOnScreen(focus);
-                if (o == null || _ia.SelectedId == o.instanceId || _cam == null || _root.panel == null) return;
+                var o = _step.Target;
+                if (_ia.SelectedId == o.instanceId || _cam == null || _root.panel == null) return;
                 if (!_world.TryGetTop(o.instanceId, out var top)) return;
                 var world = top + Vector3.up * 1.3f;
                 if (_cam.WorldToScreenPoint(world).z < 0) return;
                 anchor = RuntimePanelUtils.CameraTransformWorldToPanel(_root.panel, world, _cam);
             }
+            else return;
             float bob = Mathf.Sin(Time.unscaledTime * 6f) * 6f;
             _pointer.style.display = DisplayStyle.Flex;
             _pointer.style.left = anchor.x;
@@ -1259,8 +1382,8 @@ namespace NG.UI
             Debug.Log($"[Foto] {file}");
         }
 
-        /// <summary>Det objekt av en viss sort som ligger närmast mitten av skärmen (så pekaren syns).</summary>
-        PlacedObjectState NearestOnScreen(string definitionId)
+        /// <summary>Skräpet närmast mitten av skärmen. Det som göms bakom hus väljs bara om inget annat finns.</summary>
+        PlacedObjectState NearestClutter(string definitionId)
         {
             if (_cam == null) return null;
             var center = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
@@ -1268,10 +1391,14 @@ namespace NG.UI
             float bestDist = float.MaxValue;
             foreach (var x in _s.World.Objects)
             {
-                if (x.definitionId != definitionId) continue;
-                var sp = _cam.WorldToScreenPoint(_s.TopOf(x));
-                if (sp.z < 0) continue;
+                if (definitionId == "*" ? !_s.World.IsClutter(x) : x.definitionId != definitionId) continue;
+                var sp = _cam.WorldToScreenPoint(_s.World.CellToWorld(_s.World.Def(x), x.x, x.y, x.rotation));
                 float dist = ((Vector2)sp - center).sqrMagnitude;
+                if (Physics.Raycast(_cam.ScreenPointToRay(sp), out var hit, 1000f))
+                {
+                    var wo = hit.collider.GetComponentInParent<NG.World.WorldObject>();
+                    if (wo != null && !_s.World.IsClutter(_s.World.Get(wo.InstanceId))) dist += 1e9f;
+                }
                 if (dist < bestDist) { bestDist = dist; best = x; }
             }
             return best;
