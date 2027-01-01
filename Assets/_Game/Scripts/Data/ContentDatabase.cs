@@ -15,7 +15,8 @@ namespace NG.Data
     {
         public const string ContentLabel = "content";
 
-        readonly Dictionary<string, DefinitionBase> _byId = new Dictionary<string, DefinitionBase>();
+        // Samma id får finnas i olika sorter (t.ex. uppdraget "villa" och ett hus "villa"), så sorten ingår i nyckeln.
+        readonly Dictionary<(string kind, string id), DefinitionBase> _byId = new Dictionary<(string, string), DefinitionBase>();
         AsyncOperationHandle<IList<DefinitionBase>> _handle;
 
         public bool IsLoaded { get; private set; }
@@ -31,20 +32,25 @@ namespace NG.Data
             Debug.Log($"[ContentDatabase] {_byId.Count} definitioner laddade.");
         }
 
+        /// <summary>Innehållets sort. Hus, växter och affärer räknas alla som Placeable och måste ha olika id.</summary>
+        public static string Kind(Type type) =>
+            typeof(PlaceableDefinition).IsAssignableFrom(type) ? nameof(PlaceableDefinition) : type.Name;
+
         void Register(DefinitionBase def)
         {
             if (def == null) return;
-            if (_byId.TryGetValue(def.Id, out var existing) && existing != def)
+            var key = (Kind(def.GetType()), def.Id);
+            if (_byId.TryGetValue(key, out var existing) && existing != def)
             {
                 Debug.LogError($"[ContentDatabase] Dubblett-id '{def.Id}': {existing.name} och {def.name}");
                 return;
             }
-            _byId[def.Id] = def;
+            _byId[key] = def;
         }
 
         public T Get<T>(string id) where T : DefinitionBase
         {
-            if (id != null && _byId.TryGetValue(id, out var def) && def is T typed) return typed;
+            if (id != null && _byId.TryGetValue((Kind(typeof(T)), id), out var def) && def is T typed) return typed;
             Debug.LogWarning($"[ContentDatabase] Saknar {typeof(T).Name} med id '{id}'.");
             return null;
         }
@@ -52,7 +58,7 @@ namespace NG.Data
         /// <summary>Som Get, men utan varning om id:t saknas.</summary>
         public bool TryGet<T>(string id, out T def) where T : DefinitionBase
         {
-            def = id != null && _byId.TryGetValue(id, out var d) ? d as T : null;
+            def = id != null && _byId.TryGetValue((Kind(typeof(T)), id), out var d) ? d as T : null;
             return def != null;
         }
 

@@ -51,7 +51,20 @@ namespace NG.CameraControl
 
         // Mjuk kameraresa ("Visa mig"). Avbryts så fort spelaren själv rör kameran.
         Vector3? _glideTarget;
+        float? _sizeTarget;
         const float GlideSpeed = 6f;
+
+        public float Size => _cam != null ? _cam.orthographicSize : 0f;
+
+        /// <summary>Glider till en punkt och zoomar samtidigt (renoveringen).</summary>
+        public void GlideTo(Vector3 groundPoint, float size)
+        {
+            GlideTo(groundPoint);
+            _sizeTarget = Mathf.Clamp(size, minSize, maxSize);
+        }
+
+        /// <summary>Zoomar mjukt utan att flytta blicken.</summary>
+        public void GlideSize(float size) => _sizeTarget = Mathf.Clamp(size, minSize, maxSize);
 
         /// <summary>Glider mjukt tills kameran tittar på en punkt på marken.</summary>
         public void GlideTo(Vector3 groundPoint) => _glideTarget = new Vector3(
@@ -60,6 +73,12 @@ namespace NG.CameraControl
 
         void UpdateGlide()
         {
+            if (_sizeTarget != null)
+            {
+                float diff = _sizeTarget.Value - _cam.orthographicSize;
+                if (Mathf.Abs(diff) < 0.02f) _sizeTarget = null;
+                else _cam.orthographicSize += diff * (1f - Mathf.Exp(-GlideSpeed * Time.unscaledDeltaTime));
+            }
             if (_glideTarget == null) return;
             if (!TryGround(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f), out var focus)) return;
             var left = _glideTarget.Value - focus;
@@ -167,6 +186,7 @@ namespace NG.CameraControl
         /// <summary>Zoomar så att punkten under fingret/muspekaren ligger kvar.</summary>
         void ZoomAround(Vector2 screenPoint, float newSize)
         {
+            _sizeTarget = null;
             bool hadBefore = TryGround(screenPoint, out var before);
             SetSize(newSize);
             if (hadBefore && TryGround(screenPoint, out var after))

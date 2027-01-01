@@ -13,6 +13,8 @@ namespace NG.Data
         public AssetReferenceGameObject prefab;
         [Tooltip("Fotavtryck i rutnätsceller (0,5 m).")]
         public Vector2Int footprint = Vector2Int.one;
+        [Tooltip("Objektets huvudfärg (kolumnen color i content.csv). Används som originalfärg när man målar huset.")]
+        public Color color = new Color(0.62f, 0.83f, 0.96f);
 
         [Header("Ekonomi")]
         [Tooltip("Nivå som krävs för att köpa (eller, för hus, för att renovera).")]

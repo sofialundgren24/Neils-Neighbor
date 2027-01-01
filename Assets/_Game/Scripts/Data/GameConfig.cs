@@ -28,6 +28,8 @@ namespace NG.Data
         [Header("Renovering")]
         [Tooltip("När ett hus är färdigrenoverat får allt grått inom denna radie (meter) tillbaka färgen.")]
         [Min(0)] public float restoreRadius = 7f;
+        [Tooltip("Gör spelaren arbetet själv (skrubba, spika, måla) tar fasen så här stor del av tiden. 0.5 = halva tiden.")]
+        [Range(0f, 1f)] public float handWorkTimeFactor = 0.5f;
 
         [Header("Beställningar (Grannskapstavlan)")]
         [Tooltip("Tavlan öppnas på denna nivå (efter tutorialen).")]

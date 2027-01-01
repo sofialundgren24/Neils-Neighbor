@@ -12,7 +12,8 @@ Status: [x] klart · [~] påbörjat · [ ] kvar
 - [x] C "Välkommen tillbaka"-ruta med det som blev klart medan spelaren var borta
 - [x] C Guidning: raden "Nästa" med Visa mig, knappar visas när de behövs
 - [x] C Dimma och skyltar över låsta områden
-- [ ] C Mer interaktiva uppdrag (skrubba, spika, måla med fingret)
+- [x] C Renovera med fingret: skrubba, spika, måla (med färgval), sätta ut blommor. Skörda genom att dra
+- [ ] B Speltesta renoveringen: är det lagom många fläckar, slag och väntetid?
 - [ ] C Nivå 6–10 (innehåll + uppdrag), när 1–5 är speltestade
 - [ ] C Grannarnas önskemål om att måla/fixa (t.ex. "måla staketet") på Grannskapstavlan
 - [ ] B Balansering: speltesta att nivå 1–5 tar lagom lång tid (mål: ~1 vecka)

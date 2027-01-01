@@ -219,15 +219,13 @@ namespace NG.World
             if (_s.Renovation.IsRenovatable(o))
             {
                 v.ShowVariant(_s.Renovation.CurrentVariant(o), building || _s.Renovation.IsInProgress(o));
-                if (_s.Renovation.IsComplete(o))
-                {
-                    v.CompleteRenovation(animate);
-                    if (!string.IsNullOrEmpty(o.renovation.paintHex) &&
-                        ColorUtility.TryParseHtmlString("#" + o.renovation.paintHex, out var paint))
-                        v.SetPaint(paint);
-                    else
-                        v.SetPaint(Color.white, 0f);
-                }
+                // Färgen syns redan när man har målat, innan hela huset är klart.
+                if (!string.IsNullOrEmpty(o.renovation.paintHex) &&
+                    ColorUtility.TryParseHtmlString("#" + o.renovation.paintHex, out var paint))
+                    v.SetPaint(paint);
+                else
+                    v.SetPaint(Color.white, 0f);
+                if (_s.Renovation.IsComplete(o)) v.CompleteRenovation(animate);
                 else
                 {
                     float decay = _s.Renovation.CurrentDecay(o);

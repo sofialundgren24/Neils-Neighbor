@@ -7,7 +7,8 @@ namespace NG.Game
 {
     /// <summary>
     /// Husens renovering: Phase0_Decayed -> Phase1_Repaired -> Phase2_Painted -> Phase3_Decorated.
-    /// Varje fas kostar mynt (och ev. material) och tar tid. När sista fasen är klar låses huset i full färg
+    /// Varje fas: betala (StartNext) -> spelaren gör arbetet själv (World/RenovationWork) -> FinishWork startar tiden.
+    /// Den som jobbar själv får kortare tid (GameConfig.handWorkTimeFactor); annars gör hantverkarna allt på full tid. När sista fasen är klar låses huset i full färg
     /// för gott, och allt grått inom GameConfig.restoreRadius får också tillbaka färgen.
     /// </summary>
     public sealed class RenovationService
@@ -25,6 +26,9 @@ namespace NG.Game
         public bool IsComplete(PlacedObjectState o) => o?.renovation == null || o.renovation.complete;
 
         public bool IsInProgress(PlacedObjectState o) => o?.renovation?.active != null;
+
+        /// <summary>Betalt, men arbetet är inte gjort än.</summary>
+        public bool NeedsWork(PlacedObjectState o) => o?.renovation != null && o.renovation.paid && NextPhase(o) != null;
 
         public int PhaseCount(PlacedObjectState o) => Def(o)?.phases.Length ?? 0;
 
@@ -52,7 +56,10 @@ namespace NG.Game
         {
             if (IsComplete(o)) return 0f;
             int phase = Mathf.Clamp(o.renovation.phase, 0, DecayByPhase.Length - 1);
-            return DecayByPhase[phase];
+            // När arbetet är gjort syns det direkt: halvvägs till nästa fas.
+            return IsInProgress(o) && phase + 1 < DecayByPhase.Length
+                ? (DecayByPhase[phase] + DecayByPhase[phase + 1]) * 0.5f
+                : DecayByPhase[phase];
         }
 
         public bool CanStartNext(PlacedObjectState o, out string reason)
@@ -61,6 +68,7 @@ namespace NG.Game
             var def = Def(o);
             var next = NextPhase(o);
             if (def == null || next == null) { reason = IsInProgress(o) ? Loc.T("Renovering pågår redan.") : Loc.T("Huset är redan klart."); return false; }
+            if (o.renovation.paid) { reason = Loc.T("Gör klart arbetet på huset först."); return false; }
             if (_s.Progression.Level < def.unlockLevel) { reason = Loc.F("Kräver nivå {0}.", def.unlockLevel); return false; }
             if (_s.Wallet.Get(next.cost.currency) < next.cost.amount) { reason = Loc.F("Behöver {0} {1}.", next.cost.amount, WalletService.Name(next.cost.currency)); return false; }
             if (!_s.Inventory.Has(next.materials)) { reason = Loc.F("Behöver {0}.", InventoryService.Format(next.materials)); return false; }
@@ -73,10 +81,35 @@ namespace NG.Game
             var next = NextPhase(o);
             _s.Wallet.TrySpend(next.cost.currency, next.cost.amount);
             _s.Inventory.TryRemove(next.materials);
-            o.renovation.active = Timers.StartNow(next.durationSec);
+            o.renovation.paid = true;
+            o.renovation.workStage = 0;
             EventBus.Publish(new ObjectChanged(o.instanceId, false));
+            return Result.Success;
+        }
+
+        /// <summary>Sekunder tills fasen är klar efter arbetet.</summary>
+        public int WaitSeconds(RenovationPhase phase, bool byHand) =>
+            byHand ? Mathf.CeilToInt(phase.durationSec * _s.Config.handWorkTimeFactor) : phase.durationSec;
+
+        /// <summary>Arbetet är gjort (byHand) eller lämnat till hantverkarna. Nu börjar tiden gå.</summary>
+        public Result FinishWork(PlacedObjectState o, bool byHand)
+        {
+            if (!NeedsWork(o)) return Result.Fail(Loc.T("Inget arbete att göra här just nu."));
+            var phase = NextPhase(o);
+            o.renovation.paid = false;
+            o.renovation.workStage = 0;
+            o.renovation.active = Timers.StartNow(WaitSeconds(phase, byHand));
+            EventBus.Publish(new ObjectChanged(o.instanceId, true));
             Tick(); // faser med 0 sekunder blir klara direkt
             return Result.Success;
+        }
+
+        /// <summary>Färgen man valde när man målade. Bara gratis, upplåsta fasader. Null = originalfärgen.</summary>
+        public void ChooseFacade(PlacedObjectState o, FacadeDefinition f)
+        {
+            if (f != null && (!IsFacadeUnlocked(f) || f.coinCost > 0)) return;
+            o.renovation.facadeId = f != null ? f.Id : null;
+            o.renovation.paintHex = f != null ? ColorUtility.ToHtmlStringRGB(f.color) : null;
         }
 
         public int SpeedUpCost(PlacedObjectState o) =>

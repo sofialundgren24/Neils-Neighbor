@@ -10,7 +10,8 @@ namespace NG.World
 {
     /// <summary>
     /// Allt spelaren gör med fingret/musen i världen:
-    ///  - Tryck eller DRA över ogräs/torrt gräs -> rensa/vattna allt fingret passerar (som att skörda i Hay Day).
+    ///  - Tryck eller DRA över ogräs, torrt gräs och färdiga blommor -> rensa/vattna/skörda allt fingret passerar.
+    ///  - Renovering: skrubba, spika och måla huset. Allt om det står i RenovationWork.
     ///  - Tryck på ett objekt -> markera det (UI:t visar vad man kan göra).
     ///  - Tryck på ett låst område -> markera området (UI:t visar priset).
     ///  - Byggläge: ett "spöke" av objektet följer rutnätet. Dra spöket för att flytta det, dra någon
@@ -19,7 +20,7 @@ namespace NG.World
     /// </summary>
     public class WorldInteraction : MonoBehaviour
     {
-        public enum Mode { Idle, Placing }
+        public enum Mode { Idle, Placing, Working }
 
         [Tooltip("Material för markeringsrutan under objekt. Sätts av NG > Setup > Build Game Scene.")]
         public Material indicatorMaterial;
@@ -41,6 +42,11 @@ namespace NG.World
         public string SelectedId { get; private set; }
         public MapExpansion SelectedExpansion { get; private set; }
 
+        /// <summary>Renoveringen man gör själv (aktiv i Mode.Working).</summary>
+        public RenovationWork Work { get; private set; }
+        NG.CameraControl.IsoCameraController _camControl;
+        float _sizeBeforeWork;
+
         // Byggläge
         public PlaceableDefinition PlacingDef { get; private set; }
         public string MovingId { get; private set; }
@@ -55,6 +61,7 @@ namespace NG.World
 
         // Pekare
         bool _toolDrag;
+        bool _harvestBlocked;
         bool _pressing;
         bool _draggingGhost;
         Vector2 _pressPos;
@@ -66,6 +73,10 @@ namespace NG.World
             _world = world;
             _cam = Camera.main;
             _mpb = new MaterialPropertyBlock();
+            if (_cam != null) _cam.TryGetComponent(out _camControl);
+            if (!TryGetComponent<RenovationWork>(out var work)) work = gameObject.AddComponent<RenovationWork>();
+            Work = work;
+            Work.Bind(session, world);
             _placeIndicator = CreateIndicator("PlacementIndicator");
             _selectIndicator = CreateIndicator("SelectionIndicator");
             EventBus.Subscribe<ObjectRemoved>(OnRemoved);
@@ -131,6 +142,38 @@ namespace NG.World
             _world.SetVisible(instanceId, false);
             ClearSelection();
             CreateGhost(PlacingDef);
+        }
+
+        /// <summary>Börja (eller fortsätt) arbetet på ett hus vars renovering är betald. Kameran åker fram till huset.</summary>
+        public void BeginWork(string instanceId)
+        {
+            var o = _s.World.Get(instanceId);
+            if (o == null || CurrentMode == Mode.Working) return;
+            CancelPlacing();
+            ClearSelection();
+            if (!Work.Begin(o, EndWork)) return;
+            CurrentMode = Mode.Working;
+            InputGate.WorldDragCaptured = true; // fingret arbetar, så kameran står still
+            if (_camControl == null) return;
+            _sizeBeforeWork = _camControl.Size;
+            Work.CameraFrame(out var ground, out float size);
+            _camControl.GlideTo(ground, size);
+        }
+
+        /// <summary>Lämna arbetet. Är det inte klart kan man fortsätta senare utan att betala igen.</summary>
+        public void StopWork()
+        {
+            if (CurrentMode != Mode.Working) return;
+            Work.Stop();
+            EndWork();
+        }
+
+        void EndWork()
+        {
+            CurrentMode = Mode.Idle;
+            InputGate.WorldDragCaptured = false;
+            _pressing = false;
+            if (_camControl != null) _camControl.GlideSize(_sizeBeforeWork);
         }
 
         public void Rotate()
@@ -200,11 +243,19 @@ namespace NG.World
             if (pointer == null) return;
             Vector2 pos = pointer.position.ReadValue();
 
+            if (CurrentMode == Mode.Working)
+            {
+                bool pressedNow = pointer.press.wasPressedThisFrame;
+                Work.HandlePointer(pos, pressedNow, pointer.press.isPressed, pressedNow && InputGate.IsOverUi(pos));
+                return;
+            }
+
             if (pointer.press.wasPressedThisFrame)
             {
                 _pressing = !InputGate.IsOverUi(pos);
                 _pressPos = pos;
                 _pressTime = Time.unscaledTime;
+                _harvestBlocked = false;
                 if (_pressing && CurrentMode == Mode.Placing && IsOverGhost(pos))
                 {
                     _draggingGhost = true;
@@ -244,7 +295,7 @@ namespace NG.World
             }
         }
 
-        /// <summary>Rensar/vattnar skräpet under pekaren, om det finns något. Sant om något träffades.</summary>
+        /// <summary>Rensar/vattnar skräpet eller skördar växten under pekaren, om det finns något. Sant om något träffades.</summary>
         bool TryClutterAt(Vector2 screenPos)
         {
             if (_cam == null) return false;
@@ -265,7 +316,21 @@ namespace NG.World
             var wo = hit.collider.GetComponentInParent<WorldObject>();
             if (wo == null) return false;
             var o = _s.World.Get(wo.InstanceId);
-            if (o == null || !_s.World.IsClutter(o)) return false;
+            if (o == null) return false;
+            if (!_harvestBlocked && _s.Growth.CanHarvest(o))
+            {
+                var harvest = _s.Growth.Harvest(o);
+                if (harvest.Ok)
+                {
+                    if (_world.TryGetView(o.instanceId, out var plant)) plant.Bounce(0.2f);
+                    return true;
+                }
+                // Förrådet är fullt: säg det en gång, inte en gång per blomma.
+                _harvestBlocked = true;
+                GameSession.Message(harvest.Reason);
+                return false;
+            }
+            if (!_s.World.IsClutter(o)) return false;
             _s.World.ClearClutter(o);
             return true;
         }

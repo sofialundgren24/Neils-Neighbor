@@ -87,17 +87,24 @@ namespace NG.EditorTools
         static void Prune()
         {
             var wanted = new HashSet<string>();
-            foreach (var file in new[] { "content.csv", "resources.csv", "recipes.csv", "neighbors.csv", "quests.csv", "facades.csv" })
-                foreach (var row in ReadCsv(file)) wanted.Add(row["id"]);
-            wanted.Add("game_config");
-            wanted.Add("translations");
+            // Sort + id: uppdraget "bouquet" ska inte skydda ett gammalt recept som också heter "bouquet".
+            string Key(System.Type type, string id) => ContentDatabase.Kind(type) + "/" + id;
+            foreach (var (file, type) in new[]
+                     {
+                         ("content.csv", typeof(PlaceableDefinition)), ("resources.csv", typeof(ResourceDefinition)),
+                         ("recipes.csv", typeof(RecipeDefinition)), ("neighbors.csv", typeof(NeighborDefinition)),
+                         ("quests.csv", typeof(QuestDefinition)), ("facades.csv", typeof(FacadeDefinition))
+                     })
+                foreach (var row in ReadCsv(file)) wanted.Add(Key(type, row["id"]));
+            wanted.Add(Key(typeof(GameConfig), "game_config"));
+            wanted.Add(Key(typeof(TranslationTable), "translations"));
 
             int removed = 0;
             foreach (var guid in AssetDatabase.FindAssets("t:DefinitionBase", new[] { NGEditorPaths.GameRoot + "/Content" }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var def = AssetDatabase.LoadAssetAtPath<DefinitionBase>(path);
-                if (def == null || wanted.Contains(def.Id)) continue;
+                if (def == null || wanted.Contains(Key(def.GetType(), def.Id))) continue;
                 if (def is PlaceableDefinition pd)
                 {
                     string prefabPath = pd.prefab != null && pd.prefab.RuntimeKeyIsValid() ? AssetDatabase.GUIDToAssetPath(pd.prefab.AssetGUID) : null;
@@ -246,6 +253,7 @@ namespace NG.EditorTools
                 def.fallbackName = row["name"];
                 English(def, row);
                 def.category = category;
+                def.color = NGEditorPaths.Hex(row["color"]);
                 def.unlockLevel = Int(row, "unlock", 1);
                 def.cost = Costs(Int(row, "coins", 0), Int(row, "gems", 0));
                 def.buildTimeSec = Int(row, "build_sec", 0);

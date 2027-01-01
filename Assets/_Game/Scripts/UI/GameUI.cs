@@ -57,7 +57,8 @@ namespace NG.UI
         VisualElement _root;
 
         // Lager och delar
-        VisualElement _questPanel, _selectionPanel, _placingBar, _windowLayer, _modalLayer, _toastLayer, _bubbleLayer, _bottomBar, _floatLayer;
+        VisualElement _questPanel, _selectionPanel, _placingBar, _windowLayer, _modalLayer, _toastLayer, _bubbleLayer, _bottomBar, _floatLayer, _workBar;
+        int _shownWorkVersion = -1;
         Button _paintButton;
         Label _paintBanner;
         bool _paintMode;
@@ -81,6 +82,7 @@ namespace NG.UI
         readonly Binder _questBinder = new Binder();
         readonly Binder _selectionBinder = new Binder();
         readonly Binder _placingBinder = new Binder();
+        readonly Binder _workBinder = new Binder();
         readonly Binder _windowBinder = new Binder();
         readonly Binder _modalBinder = new Binder();
 
@@ -166,6 +168,7 @@ namespace NG.UI
             _paintBanner.pickingMode = PickingMode.Ignore;
             _root.Add(_paintBanner);
             _placingBar = Panel("placing-bar");
+            _workBar = Panel("work-bar");
             BuildGuide();
             BuildSigns();
             _windowLayer = Layer("windows");
@@ -225,9 +228,12 @@ namespace NG.UI
             string modalKey = CurrentModalKey();
             if (_dirtyModal || modalKey != _shownModalKey) { _dirtyModal = false; RebuildModal(modalKey); }
 
-            _questPanel.style.display = !placing && _window == Window.None && _s.Quests.Active.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            _bottomBar.style.display = placing ? DisplayStyle.None : DisplayStyle.Flex;
-            _paintBanner.style.display = _paintMode && !placing ? DisplayStyle.Flex : DisplayStyle.None;
+            bool working = _ia.CurrentMode == WorldInteraction.Mode.Working;
+            if (working && _ia.Work.Version != _shownWorkVersion) RebuildWorkBar();
+            Show(_workBar, working);
+            _questPanel.style.display = !placing && !working && _window == Window.None && _s.Quests.Active.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            _bottomBar.style.display = placing || working ? DisplayStyle.None : DisplayStyle.Flex;
+            _paintBanner.style.display = _paintMode && !placing && !working ? DisplayStyle.Flex : DisplayStyle.None;
             _placingBar.style.display = placing ? DisplayStyle.Flex : DisplayStyle.None;
             InputGate.ModalOpen = modalKey != null;
 
@@ -235,6 +241,7 @@ namespace NG.UI
             _questBinder.Run();
             _selectionBinder.Run();
             _placingBinder.Run();
+            if (working) _workBinder.Run();
             _windowBinder.Run();
             _modalBinder.Run();
 
@@ -280,6 +287,7 @@ namespace NG.UI
             if (_shownModalKey != null) return; // villkor, karaktärsval och nivå upp måste besvaras
             if (_window != Window.None) { _window = Window.None; _dirtyWindow = true; return; }
             if (_ia.CurrentMode == WorldInteraction.Mode.Placing) { _ia.CancelPlacing(); return; }
+            if (_ia.CurrentMode == WorldInteraction.Mode.Working) { _ia.StopWork(); return; }
             if (_paintMode) { _paintMode = false; return; }
             _ia.ClearSelection();
         }
@@ -525,11 +533,22 @@ namespace NG.UI
 
             var next = reno.NextPhase(o);
             if (next == null) return;
+            if (reno.NeedsWork(o))
+            {
+                p.Add(Text(Loc.T("Betalt och klart att börja!"), "text"));
+                p.Add(Btn(Loc.T("Fortsätt"), () => _ia.BeginWork(o.instanceId), "btn", "btn-primary", "btn-big"));
+                return;
+            }
             p.Add(Text(Loc.F("Nästa: {0}", Fmt.PhaseName(next.variantName)), "text"));
             string cost = next.cost.amount > 0 ? $"{next.cost.amount} {WalletService.Name(next.cost.currency)}" : Loc.T("Gratis");
             string mats = InventoryService.Format(next.materials);
-            p.Add(Text(Loc.F("{0}{1} · {2} · +{3} XP", cost, (mats.Length > 0 ? ", " + mats : ""), Fmt.Duration(next.durationSec), next.xpReward), "small"));
-            var go = Btn(Loc.T("Renovera"), () => Report(reno.StartNext(o)), "btn", "btn-primary", "btn-big");
+            p.Add(Text(Loc.F("{0}{1} · {2} · +{3} XP", cost, (mats.Length > 0 ? ", " + mats : ""), Fmt.Duration(reno.WaitSeconds(next, true)), next.xpReward), "small"));
+            var go = Btn(Loc.T("Renovera"), () =>
+            {
+                var started = reno.StartNext(o);
+                Report(started);
+                if (started.Ok) _ia.BeginWork(o.instanceId);
+            }, "btn", "btn-primary", "btn-big");
             p.Add(go);
             var why = Text("", "warn");
             p.Add(why);
@@ -656,6 +675,52 @@ namespace NG.UI
         }
 
         // ---------- Byggläge ----------
+
+        /// <summary>Rutan längst ner medan man skrubbar, spikar, målar eller pyntar.</summary>
+        void RebuildWorkBar()
+        {
+            var work = _ia.Work;
+            _shownWorkVersion = work.Version;
+            _workBinder.Clear();
+            _workBar.Clear();
+            if (!work.Active) return;
+            var house = work.House;
+            var reno = _s.Renovation;
+            string hint = work.Current switch
+            {
+                RenovationWork.Job.Scrub => Loc.T("Skrubba: gnugga bort smutsen med fingret"),
+                RenovationWork.Job.Hammer => Loc.T("Spika: tryck tre gånger på varje bräda"),
+                RenovationWork.Job.Paint => Loc.T("Måla: välj färg och dra fingret över väggarna"),
+                _ => Loc.T("Pynta: tryck på ringarna och sätt ut blommor")
+            };
+            _workBar.Add(Text(hint, "guide-text"));
+
+            if (work.Current == RenovationWork.Job.Paint)
+            {
+                var colors = Row();
+                AddSwatch(colors, null, reno.Def(house).color);
+                foreach (var f in reno.Facades(house).Where(f => reno.IsFacadeUnlocked(f) && f.coinCost <= 0).OrderBy(f => f.unlockLevel))
+                    AddSwatch(colors, f, f.color);
+                _workBar.Add(colors);
+            }
+
+            _workBar.Add(ProgressBar(() => work.Progress, _workBinder));
+            var row = Row();
+            row.Add(Btn(Loc.T("Pausa"), () => _ia.StopWork(), "btn", "grow"));
+            var phase = reno.NextPhase(house);
+            if (phase != null)
+                row.Add(Btn(Loc.F("Låt hantverkarna göra det ({0})", Fmt.Duration(reno.WaitSeconds(phase, false))),
+                    () => Report(reno.FinishWork(house, false)), "btn", "grow"));
+            _workBar.Add(row);
+
+            void AddSwatch(VisualElement parent, FacadeDefinition facade, Color color)
+            {
+                var swatch = Btn("", () => work.ChooseFacade(facade), "swatch");
+                swatch.style.backgroundColor = color;
+                if (work.Facade == facade) swatch.AddToClassList("swatch-active");
+                parent.Add(swatch);
+            }
+        }
 
         void RebuildPlacingBar()
         {
@@ -1146,7 +1211,7 @@ namespace NG.UI
         {
             int used = 0;
             var panel = _root.panel;
-            bool hide = _ia.CurrentMode == WorldInteraction.Mode.Placing || _shownModalKey != null;
+            bool hide = _ia.CurrentMode != WorldInteraction.Mode.Idle || _shownModalKey != null;
             if (_cam != null && panel != null && !hide)
             {
                 foreach (var o in _s.World.Objects)
@@ -1168,6 +1233,7 @@ namespace NG.UI
                     else if (_s.Production.IsWorking(o)) text = Fmt.Duration(_s.Production.CurrentRemaining(o));
                     else if (o.renovation != null && !o.renovation.complete && _s.World.Def(o)?.unlockLevel > _s.Progression.Level)
                         text = Loc.F("Nivå {0}", _s.World.Def(o).unlockLevel);
+                    else if (_s.Renovation.NeedsWork(o)) { text = Loc.T("Fortsätt"); action = () => _ia.BeginWork(obj.instanceId); }
                     else if (_s.Renovation.CanStartNext(o, out _)) { text = Loc.T("Renovera!"); action = () => _ia.Select(obj.instanceId); }
                     if (text == null || !_world.TryGetTop(o.instanceId, out var top)) continue;
                     var world = top + Vector3.up * 0.3f;
@@ -1237,6 +1303,7 @@ namespace NG.UI
             switch (step.Action)
             {
                 case GuideAction.Claim: Report(_s.Quests.Claim(step.Quest)); break;
+                case GuideAction.Work: _ia.BeginWork(step.Target.instanceId); break;
                 case GuideAction.OpenOrders: _window = Window.Orders; _dirtyWindow = true; break;
                 case GuideAction.OpenShop:
                     _shopTab = Mathf.Max(0, Array.FindIndex(ShopTabs, t => t.cats.Contains(step.ShopItem.category)));
@@ -1272,7 +1339,7 @@ namespace NG.UI
         void UpdateSigns()
         {
             var panel = _root.panel;
-            bool hide = panel == null || _cam == null || _shownModalKey != null || _ia.CurrentMode == WorldInteraction.Mode.Placing;
+            bool hide = panel == null || _cam == null || _shownModalKey != null || _ia.CurrentMode != WorldInteraction.Mode.Idle;
             foreach (var (area, sign) in _signs)
             {
                 bool visible = !hide && !_s.World.IsExpansionUnlocked(area);
@@ -1308,7 +1375,7 @@ namespace NG.UI
             bool below = false;
             if (_step.Action == GuideAction.OpenShop) anchor = new Vector2(_buildButton.worldBound.center.x, _buildButton.worldBound.yMin);
             else if (_step.Action == GuideAction.OpenOrders) { anchor = new Vector2(_ordersButton.worldBound.center.x, _ordersButton.worldBound.yMax); below = true; }
-            else if (_step.Action == GuideAction.Show)
+            else if (_step.Action == GuideAction.Show || _step.Action == GuideAction.Work)
             {
                 var o = _step.Target;
                 if (_ia.SelectedId == o.instanceId || _cam == null || _root.panel == null) return;

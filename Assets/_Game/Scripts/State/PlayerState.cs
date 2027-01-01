@@ -108,6 +108,10 @@ namespace NG.State
         public int phase;
         /// <summary>Pågående fas. Null om ingen pågår.</summary>
         public TimerState active;
+        /// <summary>Fasen är betald och väntar på att spelaren gör arbetet själv (skrubba, spika, måla ...).</summary>
+        public bool paid;
+        /// <summary>Vilket moment i arbetet som står på tur (0 = första).</summary>
+        public int workStage;
         /// <summary>Sant när sista fasen är klar. Då har huset full färg resten av spelet.</summary>
         public bool complete;
         /// <summary>Spelarens målarfärg som hex ("RRGGBB"). Tom = originalfärg.</summary>

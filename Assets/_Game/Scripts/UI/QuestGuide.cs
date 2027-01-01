@@ -7,7 +7,7 @@ using NG.State;
 
 namespace NG.UI
 {
-    public enum GuideAction { None, Show, OpenShop, OpenOrders, Claim }
+    public enum GuideAction { None, Show, OpenShop, OpenOrders, Claim, Work }
 
     /// <summary>Vad spelaren ska göra just nu: en mening, en knapp och vad pekaren ska peka på.</summary>
     public sealed class GuideStep
@@ -103,6 +103,12 @@ namespace NG.UI
             string name = _s.World.Def(house).DisplayName;
             if (house.renovation.active != null)
                 return Show(Loc.F("{0} renoveras. Klart om {1}", name, Fmt.Duration(Timers.Remaining(house.renovation.active))), house);
+            if (_s.Renovation.NeedsWork(house))
+                return new GuideStep
+                {
+                    Text = Loc.F("Fortsätt arbeta på {0}", name), Target = house,
+                    Button = Loc.T("Fortsätt"), Action = GuideAction.Work
+                };
             return _s.Renovation.CanStartNext(house, out var reason)
                 ? Show(Loc.F("Tryck på {0} och välj Renovera", name), house, select: true)
                 : Show(Loc.F("Renovera {0}: {1}", name, reason), house, select: true);
@@ -154,7 +160,7 @@ namespace NG.UI
                 .Where(o => !o.decayed && o.build == null && Gives(_s.World.Def(o) as PlantDefinition)).ToList();
             var ripe = plants.FirstOrDefault(_s.Growth.CanHarvest);
             if (ripe != null)
-                return Show(Loc.F("Tryck på Skörda vid {0}", _s.World.Def(ripe).DisplayName) + count, ripe);
+                return Show(Loc.F("Skörda: dra fingret över {0}", _s.World.Def(ripe).DisplayName) + count, ripe);
             var growing = plants.Where(_s.Growth.IsGrowing).OrderBy(o => Timers.Remaining(o.growth)).FirstOrDefault();
             if (growing != null)
                 return Show(Loc.F("{0} växer. Klart om {1}", _s.World.Def(growing).DisplayName,

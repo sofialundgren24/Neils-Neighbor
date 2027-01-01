@@ -456,6 +456,12 @@ namespace NG.UI
 
             var next = reno.NextPhase(o);
             if (next == null) return;
+            if (reno.NeedsWork(o))
+            {
+                // Reserv-UI:t har inget arbetsläge, så här gör hantverkarna allt.
+                if (GUILayout.Button(Loc.T("Låt hantverkarna göra det"), _bigButton, GUILayout.Height(54))) Report(reno.FinishWork(o, false));
+                return;
+            }
             GUILayout.Label(Loc.F("Nästa: {0}", Fmt.PhaseName(next.variantName)), _small);
             string cost = next.cost.amount > 0 ? $"{next.cost.amount} {WalletService.Name(next.cost.currency)}" : Loc.T("Gratis");
             string mats = InventoryService.Format(next.materials);

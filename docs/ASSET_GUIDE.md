@@ -43,6 +43,20 @@ blomlådor och dekor → `Phase2_Painted`. Gör väggarna enfärgade/oputsade �
 Lägg till brädor för fönstren, trasiga takpannor och en sned planka → `Phase0_Decayed`.
 Spelet gör dessutom `Phase0` grå automatiskt, så den behöver inte målas grå.
 
+## Vilken fil innehåller vad?
+
+| Fil | Innehåll |
+| --- | --- |
+| `SM_<Namn>.fbx` | Formen: punkter, ytor och UV-kartan (som säger var på bilden varje yta hämtar sin färg) |
+| `T_<Namn>.png` | Färgen: bilden som läggs på formen |
+| `T_<Namn>_Mask.png` | Vilka ytor som får målas om (bara hus) |
+| `SM_<Namn>_Anim.fbx` | Skelett och rörelser (bara sådant som ska animeras) |
+
+UV-kartan är som ett utvikt presentpapper: Blender vecklar ut modellen platt, du målar på det platta papperet,
+och spelet viker ihop det runt modellen igen. Texturen och masken använder samma UV-karta, så de passar alltid ihop.
+
+Använd FBX, inte OBJ: OBJ kan inte spara animationer. SVG är platta teckningar och används inte till modeller.
+
 ## Steg för steg
 
 ### 1. Nomad Sculpt
@@ -145,6 +159,15 @@ Det som spelar störst roll och som du styr som modellerare:
 5. **Inga genomskinliga ytor** om det inte behövs (glas kan vara en ljusblå, ogenomskinlig färg).
 
 Mät på riktigt: Debug-knappen i spelet visar FPS och vilken grafiknivå som valts.
+
+## Egna bilder till renoveringen
+
+Smutsen, brädorna, svampen, hammaren och rollern ritas just nu av koden. Lägg en egen kvadratisk PNG med genomskinlig
+bakgrund (256 × 256) i `Assets/_Game/Resources/Work/` så används den i stället. Skapa mappen om den saknas. Namn:
+
+`T_Work_Dirt`, `T_Work_Plank`, `T_Work_Nail`, `T_Work_Paint`, `T_Work_Ring`, `T_Work_Flower`, `T_Work_Sponge`, `T_Work_Hammer`, `T_Work_Roller`
+
+`T_Work_Paint` och `T_Work_Flower` ska vara vita/ljusa, eftersom spelet färgar dem. I `T_Work_Roller` blir det vita målarfärg.
 
 ## Rörelse och "reaktioner"
 

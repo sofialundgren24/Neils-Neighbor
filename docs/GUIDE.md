@@ -33,10 +33,11 @@ Fördelen: du kan byta alla modeller utan att röra reglerna, och ändra alla pr
 ### Så går en handling till (exempel: renovera ett hus)
 1. Du trycker på *Renovera* i menyn (`GameUI`).
 2. Menyn frågar logiken: `RenovationService.StartNext(hus)`.
-3. Logiken kontrollerar nivå och mynt, drar mynten och startar en timer.
-4. Logiken skickar meddelandet "huset har ändrats".
-5. Visningen hör meddelandet och visar byggnadsställningen.
-6. När timern är klar går huset till nästa fas. Efter sista fasen spelas färgvågen, och trädgården runt huset får färg för gott.
+3. Logiken kontrollerar nivå och mynt och drar mynten.
+4. Kameran åker fram och du gör arbetet med fingret (`World/RenovationWork`): fas 1 skrubba och spika, fas 2 måla, fas 3 blommor.
+5. När du är klar startar timern (`RenovationService.FinishWork`). Jobbar du själv tar det halva tiden, annars gör hantverkarna allt på full tid.
+6. Logiken skickar meddelandet "huset har ändrats", och visningen sätter upp byggnadsställningen.
+7. När timern är klar går huset till nästa fas. Efter sista fasen spelas färgvågen, och trädgården runt huset får färg för gott.
 
 ---
 
